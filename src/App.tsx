@@ -4,6 +4,7 @@
  */
 
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
+import { CloudRain, Thermometer, Droplets } from 'lucide-react';
 import { Header, ClosestStationInfo } from './components/Header';
 import { Stage } from './components/Stage';
 import { SABMap } from './components/SABMap';
@@ -12,7 +13,8 @@ import { StationDetailsModal } from './components/StationDetailsModal';
 import { StationDirectoryTable } from './components/StationDirectoryTable';
 import { fetchStations, fetchLocalidadesGeoJson } from './services/sabApi';
 import { useRainAlert } from './hooks/useRainAlert';
-import { Station, SensorTypeId } from './types/sab';
+import { Station, SensorTypeId, SENSOR_TYPES } from './types/sab';
+import { faces } from './nova/Face';
 import {
   calculateStationStats,
   filterStations,
@@ -20,6 +22,12 @@ import {
   getDistanceInMeters,
   formatDistance,
 } from './utils/sabLogic';
+
+const TAB_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  CloudRain,
+  Thermometer,
+  Droplets,
+};
 
 export default function App() {
   const [currentSensorType, setCurrentSensorType] = useState<SensorTypeId>(5);
@@ -154,6 +162,7 @@ export default function App() {
 
   // Handlers
   const handleSelectSensorType = (typeId: SensorTypeId) => {
+    if (typeId !== currentSensorType) faces.flash('wink');
     setCurrentSensorType(typeId);
     setSelectedCategory('ALL');
     setOnlyRaining(false);
@@ -178,13 +187,12 @@ export default function App() {
 
   return (
     <div className="relative flex flex-col h-screen w-screen overflow-hidden font-sans select-none">
-      {/* The night stage behind everything */}
+      {/* The room behind everything: black */}
       <Stage />
 
       {/* Top Main Navigation Header */}
       <Header
         currentSensorType={currentSensorType}
-        onSelectSensorType={handleSelectSensorType}
         stats={stats}
         lastUpdated={lastUpdated}
         dataSource={dataSource}
@@ -222,8 +230,8 @@ export default function App() {
               onChangeRadarMode={setRadarMode}
             />
 
-            {/* Official Floating Legend & Filtering Table (Bottom Right) */}
-            <div className="absolute bottom-3 sm:bottom-4 right-3 sm:right-4 z-20">
+            {/* The legend and filters, a card over the foot of the map */}
+            <div className="absolute bottom-3 left-[18px] right-[18px] sm:left-auto sm:w-96 z-20">
               <StationLegendTable
                 currentSensorType={currentSensorType}
                 stats={stats}
@@ -246,7 +254,27 @@ export default function App() {
         )}
       </main>
 
-      {/* 6-Hour Historical Records Deep-Dive Modal */}
+      {/* The tabs: one per thing the SAB measures, on frosted glass across the bottom */}
+      <nav className="nv-bar nv-bottom nv-tabbar relative z-30 h-[70px] shrink-0" role="tablist" aria-label="Variables">
+        {SENSOR_TYPES.map((type) => {
+          const Icon = TAB_ICONS[type.icon] ?? CloudRain;
+          const on = currentSensorType === type.id;
+          return (
+            <button
+              key={type.id}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => handleSelectSensorType(type.id)}
+            >
+              <Icon />
+              <span>{type.shortName}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* A station's card */}
       <StationDetailsModal
         station={stationForHistory}
         currentSensorType={currentSensorType}

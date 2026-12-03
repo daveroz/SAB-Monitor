@@ -124,7 +124,7 @@ final class RainChecker {
 
         NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL_ID)
             .setSmallIcon(icon != 0 ? icon : android.R.drawable.ic_dialog_info)
-            .setColor(0xFFDF8B35)
+            .setColor(0xFFEB9438)
             .setContentTitle(status)
             .setContentText("Estación " + name + " (" + loc + ")")
             .setPriority(NotificationCompat.PRIORITY_HIGH)

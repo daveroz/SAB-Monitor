@@ -14,7 +14,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(RainAlertsPlugin.class);
         super.onCreate(savedInstanceState);
         final View content = findViewById(android.R.id.content);
-        content.getRootView().setBackgroundColor(Color.parseColor("#0E111A"));
+        content.getRootView().setBackgroundColor(Color.BLACK);
         ViewCompat.setOnApplyWindowInsetsListener(content, (v, windowInsets) -> {
             Insets i = windowInsets.getInsets(
                 WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());

@@ -18,10 +18,13 @@ add_perm android.permission.RECEIVE_BOOT_COMPLETED
 grep -q 'RainAlarm' "$MANIFEST" || sed -i 's#</application>#    <receiver android:name=".RainAlarm" android:exported="false">\n            <intent-filter>\n                <action android:name="android.intent.action.BOOT_COMPLETED" />\n                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n            </intent-filter>\n        </receiver>\n    </application>#' "$MANIFEST"
 grep -q 'screenOrientation' "$MANIFEST" || sed -i 's#<activity#<activity android:screenOrientation="portrait"#' "$MANIFEST"
 
-# Launcher icons: pre-rendered set in assets/android-icons (adaptive XML dropped so icons are used as-is)
+# Launcher icon: Nova's crystal ball (drawn by scripts/make_icon.py into assets/android-icons): an adaptive icon with
+# its two layers and a themed version, and plain icons for older launchers. Capacitor's own icons go first, so no
+# two files share a name.
 RES=android/app/src/main/res
-if [ -d assets/android-icons ]; then cp -r assets/android-icons/. "$RES"/; else echo "No custom icons found, using defaults"; fi
+rm -f "$RES"/mipmap-*/ic_launcher*.png "$RES"/mipmap-*/ic_launcher*.webp
 rm -rf "$RES"/mipmap-anydpi-v26
+cp -r assets/android-icons/. "$RES"/
 
 # Native code: safe-area padding (camera cutout) + background rain alerts
 JAVA_DIR=android/app/src/main/java/com/sabbogota/idiger
@@ -34,6 +37,11 @@ GRADLE=android/app/build.gradle
 grep -q "androidx.work:work-runtime" "$GRADLE" || \
   sed -i '0,/^dependencies {/s//dependencies {\n    implementation "androidx.work:work-runtime:2.10.0"/' "$GRADLE"
 grep -q "androidx.work:work-runtime" "$GRADLE" || { echo "Could not add WorkManager dependency"; exit 1; }
+
+# The version people see in Settings, from package.json (2.1.0 -> versionName "2.1.0", versionCode 201)
+VERSION=$(node -p "require('./package.json').version")
+CODE=$(node -p "const [a, b] = require('./package.json').version.split('.').map(Number); a * 100 + b")
+sed -i "s/versionCode [0-9][0-9]*/versionCode $CODE/; s/versionName \"[^\"]*\"/versionName \"$VERSION\"/" "$GRADLE"
 
 # Signing: in CI the workflow signs the finished APK with the fixed key from the
 # SIGNING_KEYSTORE_BASE64 repository secret, so every build can update the installed app.
