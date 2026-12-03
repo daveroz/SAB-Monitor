@@ -806,10 +806,10 @@ img.map-tiles-light-minimal {
 
 /* You, on the map: a hot white core in a ring of the light, breathing. */
 .sab-you {
+  /* Leaflet already centres the 32 px icon on your coordinates (its anchor); no shift of its own. */
   position: relative;
   width: 32px;
   height: 32px;
-  transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
 }

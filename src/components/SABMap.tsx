@@ -55,6 +55,12 @@ interface SABMapProps {
   onChangeRadarMode?: (mode: 'animated' | 'live') => void;
 }
 
+/**
+ * Where a station's 18 px triangle sits on its coordinates: its centroid, two thirds of the way down (the triangle
+ * images fill their boxes), so the shape's visual centre is the station's point.
+ */
+const TRIANGLE_ANCHOR: [number, number] = [9, 12];
+
 const BASEMAP_TILES: Record<
   string,
   {
@@ -691,7 +697,7 @@ export const SABMap: React.FC<SABMapProps> = ({
         customIcon = L.divIcon({
           className: 'sab-station-temp-marker',
           html: `
-            <div class="flex items-center gap-1 select-none pointer-events-auto group cursor-pointer -translate-x-2 -translate-y-2">
+            <div class="flex items-center gap-1 select-none pointer-events-auto group cursor-pointer">
               <img src="${tempCategory.iconSrc}" style="width: 18px; height: 18px; min-width: 18px; min-height: 18px;" class="shrink-0 drop-shadow-sm group-hover:scale-125 transition-transform" alt="" />
               <span class="sab-value-chip">
                 ${temp != null && !isNaN(temp) ? temp.toFixed(1) : '--'} °C
@@ -699,8 +705,8 @@ export const SABMap: React.FC<SABMapProps> = ({
             </div>
           `,
           iconSize: [64, 24],
-          iconAnchor: [9, 9],
-          popupAnchor: [16, -14],
+          iconAnchor: TRIANGLE_ANCHOR,
+          popupAnchor: [0, -TRIANGLE_ANCHOR[1]],
         });
       } else if (currentSensorType === 2) {
         // --- HUMEDAD RELATIVA (%) (Sensor 2) ---
@@ -710,7 +716,7 @@ export const SABMap: React.FC<SABMapProps> = ({
         customIcon = L.divIcon({
           className: 'sab-station-humidity-marker',
           html: `
-            <div class="flex items-center gap-1 select-none pointer-events-auto group cursor-pointer -translate-x-2 -translate-y-2">
+            <div class="flex items-center gap-1 select-none pointer-events-auto group cursor-pointer">
               <img src="${humCat.iconSrc}" style="width: 18px; height: 18px; min-width: 18px; min-height: 18px;" class="shrink-0 drop-shadow-sm group-hover:scale-125 transition-transform" alt="" />
               <span class="sab-value-chip">
                 ${Math.round(hum)}%
@@ -718,8 +724,8 @@ export const SABMap: React.FC<SABMapProps> = ({
             </div>
           `,
           iconSize: [60, 24],
-          iconAnchor: [9, 9],
-          popupAnchor: [16, -14],
+          iconAnchor: TRIANGLE_ANCHOR,
+          popupAnchor: [0, -TRIANGLE_ANCHOR[1]],
         });
       } else {
         // --- LLUVIAS (PLUVIÓMETROS) (Sensor 5 - Default) ---
@@ -730,11 +736,13 @@ export const SABMap: React.FC<SABMapProps> = ({
         customIcon = L.icon({
           iconUrl: category.iconSrc,
           iconSize: [18, 18],
-          iconAnchor: [9, 9],
-          popupAnchor: [0, -9],
+          iconAnchor: TRIANGLE_ANCHOR,
+          popupAnchor: [0, -TRIANGLE_ANCHOR[1]],
+          // Only the hover's scale is animated: Leaflet places a marker with its transform, and a transition on that
+          // made the triangles trail the map while it moved and zoomed.
           className: isRaining
-            ? 'transition-transform hover:scale-125 drop-shadow-sm animate-blink'
-            : 'transition-transform hover:scale-125 drop-shadow-sm',
+            ? 'transition-[scale] hover:scale-125 drop-shadow-sm animate-blink'
+            : 'transition-[scale] hover:scale-125 drop-shadow-sm',
         });
       }
 
@@ -758,7 +766,7 @@ export const SABMap: React.FC<SABMapProps> = ({
           <div>${station.LOCALIDAD} · ${time}</div>
           <div class="v">${valDisplay}</div>
         </div>`,
-        { direction: 'top', offset: [0, -10], opacity: 0.95 }
+        { direction: 'top', offset: [0, -TRIANGLE_ANCHOR[1]], opacity: 0.95 }
       );
 
       // Click on station directly opens the station summary modal (no duplicate popup balloon)
