@@ -32,29 +32,26 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen w-screen bg-[#05070b] text-slate-100 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl">
-            <div className="w-14 h-14 bg-amber-500/10 border border-amber-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 text-amber-400">
-              <AlertTriangle className="w-7 h-7" />
+        <div className="min-h-screen w-screen bg-black flex items-center justify-center p-[18px]">
+          <div className="nv-card nv-dialog max-w-md w-full p-[22px]">
+            <div className="flex items-center gap-3.5">
+              <span className="nv-disc">
+                <AlertTriangle className="!text-[var(--amber)]" />
+              </span>
+              <div>
+                <h1 className="nv-title !text-[15px]">Algo falló</h1>
+                <p className="nv-sub">La app se detuvo al cargar los datos.</p>
+              </div>
             </div>
-            <h1 className="text-lg font-bold text-white mb-2">
-              Error en la aplicación SAB
-            </h1>
-            <p className="text-xs text-slate-400 mb-6 leading-relaxed">
-              Ocurrió un problema temporal al cargar los componentes meteorológicos. Puedes recargar para restaurar los datos en vivo.
-            </p>
+            <p className="nv-hint pt-5">Recárgala para volver a los datos en vivo.</p>
             {this.state.error && (
-              <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 text-[11px] font-mono text-left text-red-400 mb-6 overflow-x-auto max-h-32">
+              <div className="mt-4 p-3 rounded-xl bg-black/50 shadow-[inset_0_0_0_1px_rgb(var(--ice-rgb)/0.1)] text-[11px] text-left text-[var(--muted)] overflow-x-auto max-h-32">
                 {this.state.error.message}
               </div>
             )}
-            <button
-              type="button"
-              onClick={this.handleReset}
-              className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition cursor-pointer shadow-lg shadow-blue-600/20"
-            >
-              <RefreshCw className="w-4 h-4" />
-              <span>Recargar aplicación</span>
+            <button type="button" onClick={this.handleReset} className="nv-btn nv-rim nv-lit w-full mt-5">
+              <RefreshCw />
+              Recargar
             </button>
           </div>
         </div>

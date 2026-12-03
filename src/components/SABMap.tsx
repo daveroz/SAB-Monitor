@@ -18,7 +18,11 @@ import {
   Sparkles,
   ChevronUp,
   ChevronDown,
+  Check,
+  Radio,
 } from 'lucide-react';
+import { Segmented } from '../nova/Segmented';
+import { faces } from '../nova/Face';
 import { Station, SensorTypeId } from '../types/sab';
 import { ensureNotificationPermission } from '../services/notifications';
 import { fetchRadarFrames, BUNDLED_RADAR_URL, type RadarFrame } from '../services/radarApi';
@@ -293,22 +297,18 @@ export const SABMap: React.FC<SABMapProps> = ({
           // Add accuracy buffer circle safely
           const circle = L.circle([latitude, longitude], {
             radius: accuracy,
-            color: '#eb9438',
-            weight: 1.5,
-            fillColor: '#c9792e',
-            fillOpacity: 0.15,
+            color: '#8FCBFF',
+            weight: 1,
+            opacity: 0.6,
+            fillColor: '#8FCBFF',
+            fillOpacity: 0.08,
           }).addTo(map);
           userCircleRef.current = circle;
 
-          // Custom high-visibility pulsing GPS marker with warm amber styling
+          // You: a hot white core in a ring of the light, breathing
           const userIcon = L.divIcon({
             className: 'sab-user-gps-marker',
-            html: `
-              <div class="relative flex items-center justify-center w-8 h-8 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-auto cursor-pointer">
-                <span class="absolute inline-flex h-8 w-8 rounded-full bg-[#eb9438] opacity-75 animate-ping"></span>
-                <span class="relative inline-flex rounded-full h-4 w-4 bg-[#c9792e] border-2 border-white shadow-lg ring-1 ring-[#eb9438]"></span>
-              </div>
-            `,
+            html: `<div class="sab-you pointer-events-auto cursor-pointer"><span></span></div>`,
             iconSize: [32, 32],
             iconAnchor: [16, 16],
             popupAnchor: [0, -14],
@@ -320,22 +320,17 @@ export const SABMap: React.FC<SABMapProps> = ({
           }).addTo(map);
 
           marker.bindPopup(`
-            <div class="bg-gradient-to-r from-[#0f1724] to-[#0f1724] text-white p-2.5 rounded-t-lg text-center font-bold text-xs flex items-center justify-center gap-1.5 border-b border-[#1d2938]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#eb9438] animate-pulse"></span>
-              <span class="text-white">Tu Ubicación GPS Actual</span>
-            </div>
-            <div class="p-3 bg-[#0b1220] text-xs space-y-1.5 text-slate-200">
-              <div class="flex justify-between border-b border-[#1b2533] pb-1">
-                <span class="text-[#6f8091]">Coordenadas:</span>
-                <span class="font-mono font-semibold text-slate-100">${latitude.toFixed(5)}, ${longitude.toFixed(5)}</span>
+            <div class="px-4 pt-3.5 pb-3 min-w-[220px]">
+              <div class="nv-section">Tu ubicación</div>
+              <div class="mt-3 flex justify-between gap-4 text-[11px]">
+                <span class="text-[var(--muted)]">Coordenadas</span>
+                <span class="text-[var(--text)]">${latitude.toFixed(5)}, ${longitude.toFixed(5)}</span>
               </div>
-              <div class="flex justify-between border-b border-[#1b2533] pb-1">
-                <span class="text-[#6f8091]">Precisión GPS:</span>
-                <span class="font-semibold text-[#eb9438]">±${Math.round(accuracy)} m</span>
+              <div class="mt-2 flex justify-between gap-4 text-[11px]">
+                <span class="text-[var(--muted)]">Precisión</span>
+                <span class="text-[var(--text)]">±${Math.round(accuracy)} m</span>
               </div>
-              <div class="text-[10px] text-[#6f8091] text-center pt-0.5">
-                Estás visualizando tu posición respecto a las estaciones IDIGER de Bogotá.
-              </div>
+              <div class="nv-hint mt-2.5">Tu posición entre las estaciones del SAB.</div>
             </div>
           `);
 
@@ -554,12 +549,12 @@ export const SABMap: React.FC<SABMapProps> = ({
 
       const geoLayer = L.geoJSON(localidadesGeoJson, {
         style: {
-          color: isDark ? '#eb9438' : '#c9792e',
+          color: isDark ? '#ADD6F8' : '#2F7FE8',
           weight: 1,
           className: 'sab-locality',
-          opacity: 0.75,
-          fillColor: isDark ? '#eb9438' : '#c9792e',
-          fillOpacity: 0.02,
+          opacity: isDark ? 0.42 : 0.7,
+          fillColor: isDark ? '#ADD6F8' : '#2F7FE8',
+          fillOpacity: 0.015,
           dashArray: '4, 4',
         },
         onEachFeature: (feature, layer) => {
@@ -698,7 +693,7 @@ export const SABMap: React.FC<SABMapProps> = ({
           html: `
             <div class="flex items-center gap-1 select-none pointer-events-auto group cursor-pointer -translate-x-2 -translate-y-2">
               <img src="${tempCategory.iconSrc}" style="width: 18px; height: 18px; min-width: 18px; min-height: 18px;" class="shrink-0 drop-shadow-sm group-hover:scale-125 transition-transform" alt="" />
-              <span class="bg-[#0b1220]/95 text-slate-100 font-extrabold text-xs px-1.5 py-0.5 rounded shadow-lg border border-slate-700/80 whitespace-nowrap leading-tight group-hover:bg-[#111a27] group-hover:border-amber-400/60">
+              <span class="sab-value-chip">
                 ${temp != null && !isNaN(temp) ? temp.toFixed(1) : '--'} °C
               </span>
             </div>
@@ -717,7 +712,7 @@ export const SABMap: React.FC<SABMapProps> = ({
           html: `
             <div class="flex items-center gap-1 select-none pointer-events-auto group cursor-pointer -translate-x-2 -translate-y-2">
               <img src="${humCat.iconSrc}" style="width: 18px; height: 18px; min-width: 18px; min-height: 18px;" class="shrink-0 drop-shadow-sm group-hover:scale-125 transition-transform" alt="" />
-              <span class="bg-[#0b1220]/95 text-slate-100 font-extrabold text-xs px-1.5 py-0.5 rounded shadow-lg border border-slate-700/80 whitespace-nowrap leading-tight group-hover:bg-[#111a27] group-hover:border-amber-400/60">
+              <span class="sab-value-chip">
                 ${Math.round(hum)}%
               </span>
             </div>
@@ -758,10 +753,10 @@ export const SABMap: React.FC<SABMapProps> = ({
           : `Acumulado: ${station.ACUMULADODIA ?? 0} mm`;
 
       marker.bindTooltip(
-        `<div class="p-1 font-sans text-xs bg-[#0b1220] text-slate-100 border border-[#1d2938] rounded shadow-lg">
-          <div class="font-bold text-white">${station.ESTACION}</div>
-          <div class="text-[11px] text-slate-400">${station.LOCALIDAD} • ${time}</div>
-          <div class="mt-0.5 font-semibold text-amber-400">${valDisplay}</div>
+        `<div class="sab-tip">
+          <b>${station.ESTACION}</b>
+          <div>${station.LOCALIDAD} · ${time}</div>
+          <div class="v">${valDisplay}</div>
         </div>`,
         { direction: 'top', offset: [0, -10], opacity: 0.95 }
       );
@@ -802,7 +797,7 @@ export const SABMap: React.FC<SABMapProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#05070b]">
+    <div className="relative w-full h-full overflow-hidden bg-black">
       {/* Map DOM Element */}
       <div
         ref={mapContainerRef}
@@ -811,275 +806,234 @@ export const SABMap: React.FC<SABMapProps> = ({
       />
       {/* A faint veil of the stage's haze over the map, under the stations */}
 
-      {/* Top Right Map Controls: Basemap, GPS, Reset, and Radar */}
-      <div className="absolute top-3 right-3 sm:right-4 z-20 flex flex-col items-end gap-2">
-        <div className="flex items-center gap-1.5 glass p-1.5 rounded-full shadow-xl border border-[#1d2938]">
-          {/* Basemap Switcher */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setShowBasemapMenu(!showBasemapMenu)}
-              className="p-2 text-[#8fa0b3] hover:text-[#eb9438] hover:bg-[#152031] rounded-full transition cursor-pointer"
-              title="Cambiar mapa base"
-              aria-label="Cambiar mapa base"
-            >
-              <Layers className="w-4 h-4" />
-            </button>
-            {showBasemapMenu && (
-              <div className="absolute top-full right-0 mt-2 glass rounded-xl shadow-2xl border border-[#1d2938] p-2 w-56 z-30 space-y-1">
-                <div className="text-[11px] font-bold text-[#8fa0b3] uppercase px-2 py-1 tracking-wider">
-                  Capas Base
-                </div>
-                {Object.entries(BASEMAP_TILES).map(([key, config]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => {
-                      setCurrentBasemap(key as keyof typeof BASEMAP_TILES);
-                      setShowBasemapMenu(false);
-                    }}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-xl text-xs transition cursor-pointer ${
-                      currentBasemap === key
-                        ? 'lit font-semibold'
-                        : 'text-slate-300 hover:bg-[#152031] hover:text-white'
-                    }`}
-                  >
-                    {config.name}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+      {/* The map's buttons: a column of round dark glass on the right, lit in the light when on */}
+      <div className="absolute top-3 right-[18px] z-20 flex flex-col items-end gap-2.5">
+        <button
+          type="button"
+          onClick={() => {
+            setShowBasemapMenu(!showBasemapMenu);
+            setShowRadarControls(false);
+          }}
+          className={`nv-btn nv-rim nv-round ${showBasemapMenu ? 'nv-lit' : ''}`}
+          title="Cambiar mapa base"
+          aria-label="Cambiar mapa base"
+          aria-expanded={showBasemapMenu}
+        >
+          <Layers />
+        </button>
 
-          {/* GPS My Location Button */}
-          <button
-            type="button"
-            onClick={() => handleGetLocation(true)}
-            disabled={isLocating}
-            className={`p-2 rounded-xl transition flex items-center justify-center cursor-pointer ${
-              isLocating
-                ? 'bg-[#152031] text-[#eb9438] animate-pulse'
-                : hasLocation
-                ? 'lit'
-                : 'text-[#8fa0b3] hover:text-[#eb9438] hover:bg-[#152031]'
-            }`}
-            title="Mi ubicación GPS actual"
-            aria-label="Obtener mi ubicación GPS"
-          >
-            {isLocating ? (
-              <Loader2 className="w-4 h-4 animate-spin text-[#eb9438]" />
-            ) : hasLocation ? (
-              <LocateFixed className="w-4 h-4 text-[#eb9438]" />
-            ) : (
-              <Locate className="w-4 h-4" />
-            )}
-          </button>
+        <button
+          type="button"
+          onClick={() => handleGetLocation(true)}
+          disabled={isLocating}
+          className={`nv-btn nv-rim nv-round ${hasLocation && !isLocating ? 'nv-lit' : ''}`}
+          title="Mi ubicación GPS actual"
+          aria-label="Obtener mi ubicación GPS"
+        >
+          {isLocating ? <Loader2 className="animate-spin" /> : hasLocation ? <LocateFixed /> : <Locate />}
+        </button>
 
-          {/* Reset Bogotá Center */}
-          <button
-            type="button"
-            onClick={handleResetView}
-            className="p-2 text-[#8fa0b3] hover:text-[#eb9438] hover:bg-[#152031] rounded-full transition cursor-pointer"
-            title="Centrar en Bogotá"
-            aria-label="Centrar en Bogotá"
-          >
-            <Compass className="w-4 h-4" />
-          </button>
+        <button
+          type="button"
+          onClick={handleResetView}
+          className="nv-btn nv-rim nv-round"
+          title="Centrar en Bogotá"
+          aria-label="Centrar en Bogotá"
+        >
+          <Compass />
+        </button>
 
-          {/* Radar Control Toggle */}
-          <button
-            type="button"
-            onClick={() => setShowRadarControls(!showRadarControls)}
-            className={`p-2 rounded-xl transition flex items-center gap-1 text-xs cursor-pointer ${
-              showRadar
-                ? 'lit'
-                : 'text-[#8fa0b3] hover:bg-[#152031] hover:text-white'
-            }`}
-            title="Ajustes de Radar Meteorológico"
-          >
-            <Sliders className="w-4 h-4" />
-            <span className="font-semibold hidden sm:inline">Radar</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setShowRadarControls(!showRadarControls);
+            setShowBasemapMenu(false);
+          }}
+          className={`nv-btn nv-rim nv-round ${showRadarControls ? 'nv-lit' : ''}`}
+          title="Ajustes de Radar Meteorológico"
+          aria-label="Ajustes del radar"
+          aria-expanded={showRadarControls}
+        >
+          <Sliders />
+        </button>
+      </div>
 
-        {/* GPS Location Error Toast */}
+      {/* The panels open beside the buttons, as glass */}
+      <div className="absolute top-3 right-[74px] left-[18px] z-40 flex flex-col items-end gap-2.5 pointer-events-none">
+        {/* Can't find you: needs a look */}
         {locationError && (
-          <div className="glass text-white text-xs px-3 py-2 rounded-2xl border !border-[rgba(248,113,113,0.55)] shadow-[0_0_18px_rgba(248,113,113,0.25)] max-w-xs animate-fade-in flex items-center gap-2">
-            <Info className="w-4 h-4 shrink-0 text-red-300" />
-            <span>{locationError}</span>
+          <div className="nv-card nv-small pointer-events-auto max-w-xs px-4 py-3 flex items-center gap-3 animate-fade-in">
+            <span className="nv-dot nv-attention" />
+            <span className="text-[11px] leading-snug text-[var(--text-soft)]">{locationError}</span>
           </div>
         )}
 
-        {/* Radar Settings Box */}
+        {showBasemapMenu && (
+          <div className="nv-card nv-dialog pointer-events-auto w-full max-w-[290px] px-3 pt-4 pb-3 animate-fade-in">
+            <p className="nv-section px-1 pb-3">Mapa</p>
+            <Segmented
+              small
+              label="Mapa base"
+              value={currentBasemap}
+              onChange={(v) => setCurrentBasemap(v)}
+              options={Object.entries(BASEMAP_TILES).map(([key, config]) => ({
+                value: key as keyof typeof BASEMAP_TILES,
+                label: key === 'satellite' ? 'Satélite' : config.name,
+              }))}
+            />
+            <p className="nv-hint px-1 pt-2.5">Oscuro deja ver mejor las estaciones y el radar.</p>
+          </div>
+        )}
+
         {showRadarControls && (
-          <div className="glass rounded-xl shadow-2xl border border-[#1d2938] p-3.5 w-64 text-xs space-y-3 text-slate-200">
-            <div className="flex items-center justify-between pb-1.5 border-b border-[#1d2938]">
-              <span className="font-bold text-white">Capa de Radar IDIGER</span>
+          <div className="nv-card nv-dialog pointer-events-auto w-full max-w-[290px] pt-4 pb-3 text-[var(--text-soft)] animate-fade-in">
+            <div className="flex items-center justify-between px-4 pb-3">
+              <p className="nv-section">Radar IDIGER</p>
               <button
                 type="button"
                 onClick={() => setShowRadarControls(false)}
-                className="text-[#6f8091] hover:text-white cursor-pointer"
+                className="text-[var(--off)] hover:text-[var(--on)] cursor-pointer -m-1 p-1"
+                aria-label="Cerrar"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={showRadar}
-                onChange={(e) => onToggleRadar(e.target.checked)}
-                className="rounded text-[#eb9438] focus:ring-[#eb9438] w-4 h-4 bg-[#0b1220] border-[#1d2938]"
-              />
-              <span className="font-medium text-slate-200">Mostrar Reflectividad Radar</span>
-            </label>
-
-            {showRadar && (
-              <div className="space-y-1">
-                <div className="flex justify-between text-[11px] text-[#8fa0b3]">
-                  <span>Opacidad de la nube:</span>
-                  <span className="font-semibold text-[#eb9438]">{Math.round(radarOpacity * 100)}%</span>
-                </div>
-                <input
-                  type="range"
-                  min="0.1"
-                  max="1.0"
-                  step="0.05"
-                  value={radarOpacity}
-                  onChange={(e) => onChangeRadarOpacity(parseFloat(e.target.value))}
-                  className="w-full accent-[#eb9438] h-1.5 bg-[#0b1220] rounded-lg cursor-pointer"
+            <div className="px-4">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-[12.5px] text-[var(--text)]">Reflectividad</span>
+                <Segmented
+                  small
+                  className="w-[120px] shrink-0"
+                  label="Reflectividad del radar"
+                  value={showRadar ? 'on' : 'off'}
+                  onChange={(v) => onToggleRadar(v === 'on')}
+                  options={[
+                    { value: 'off', label: 'No' },
+                    { value: 'on', label: 'Sí' },
+                  ]}
                 />
               </div>
-            )}
 
-            <label className="flex items-center gap-2 cursor-pointer pt-1 border-t border-[#1d2938]">
-              <input
-                type="checkbox"
-                checked={showLocalidades}
-                onChange={(e) => setShowLocalidades(e.target.checked)}
-                className="rounded text-[#eb9438] focus:ring-[#eb9438] w-4 h-4 bg-[#0b1220] border-[#1d2938]"
-              />
-              <span className="font-medium text-slate-200">Polígonos de Localidades</span>
-            </label>
-
-            {/* Radar Refresh Controls */}
-            <div className="pt-2 border-t border-[#1d2938] space-y-2 text-[11px] text-[#8fa0b3]">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#eb9438] animate-pulse"></span>
-                  <span>Refresco: <strong className="text-slate-200">En vivo (45s)</strong></span>
-                </div>
-                {onRefreshRadar && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsRadarRefreshing(true);
-                      onRefreshRadar();
-                      setTimeout(() => setIsRadarRefreshing(false), 1200);
-                    }}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#17233a] text-[#eb9438] hover:bg-[#1d2a40] border border-[#eb9438]/30 font-semibold cursor-pointer transition text-[10px]"
-                    title="Refrescar capa de radar ahora"
-                  >
-                    <RefreshCw className={`w-3 h-3 ${isRadarRefreshing ? 'animate-spin' : ''}`} />
-                    <span>Actualizar</span>
-                  </button>
-                )}
-              </div>
-              {radarScanTime && (
-                <div className="bg-[#0b1220] border border-[#1d2938] rounded-xl px-2.5 py-1.5 flex items-center justify-between text-[10px]">
-                  <span className="text-[#6f8091]">Último escaneo IDIGER:</span>
-                  <span className="font-bold text-[#eb9438]">{radarScanTime}</span>
-                </div>
-              )}
-            </div>
-
-            {/* Reflectivity Scale Preview */}
-            <div className="pt-1.5 border-t border-[#1d2938] space-y-2">
-              <button
-                type="button"
-                onClick={() => setShowRadarScale(!showRadarScale)}
-                className="w-full flex items-center justify-between text-[11px] text-slate-300 hover:text-white font-medium cursor-pointer"
-              >
-                <span>Escala Reflectividad (dBZ)</span>
-                <span className="text-[10px] text-[#eb9438] font-semibold">
-                  {showRadarScale ? 'Ocultar ▲' : 'Ver ▼'}
-                </span>
-              </button>
-              {showRadarScale && (
-                <div className="p-1.5 bg-[#0b1220] rounded-xl border border-[#1d2938] flex justify-center">
-                  <img
-                    src="/sab-assets/barraRadar.png"
-                    alt="Escala de reflectividad radar IDIGER (dBZ)"
-                    className="max-h-48 object-contain"
+              {showRadar && (
+                <div className="pt-3">
+                  <div className="flex justify-between text-[10.5px] text-[var(--muted)]">
+                    <span>Opacidad de la nube</span>
+                    <span className="text-[var(--text)]">{Math.round(radarOpacity * 100)}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0.1"
+                    max="1.0"
+                    step="0.05"
+                    value={radarOpacity}
+                    onChange={(e) => onChangeRadarOpacity(parseFloat(e.target.value))}
+                    className="nv-slider mt-1"
+                    style={{ '--fill': `${((radarOpacity - 0.1) / 0.9) * 100}%` } as React.CSSProperties}
+                    aria-label="Opacidad de la nube"
                   />
                 </div>
               )}
+
+              <div className="flex items-center justify-between gap-3 pt-3">
+                <span className="text-[12.5px] text-[var(--text)]">Localidades</span>
+                <Segmented
+                  small
+                  className="w-[120px] shrink-0"
+                  label="Polígonos de localidades"
+                  value={showLocalidades ? 'on' : 'off'}
+                  onChange={(v) => setShowLocalidades(v === 'on')}
+                  options={[
+                    { value: 'off', label: 'No' },
+                    { value: 'on', label: 'Sí' },
+                  ]}
+                />
+              </div>
             </div>
+
+            <div className="mx-4 mt-4 h-[0.7px] bg-[rgb(var(--ice-rgb)/0.07)]" />
+
+            <div className="flex items-center gap-3 px-4 pt-3">
+              <span className="nv-dot" />
+              <span className="flex-1 min-w-0">
+                <span className="block text-[12px] text-[var(--text)]">En vivo, cada 45 s</span>
+                {radarScanTime && (
+                  <span className="block text-[10px] text-[var(--muted)] mt-0.5">Último escaneo {radarScanTime}</span>
+                )}
+              </span>
+              {onRefreshRadar && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsRadarRefreshing(true);
+                    onRefreshRadar();
+                    setTimeout(() => setIsRadarRefreshing(false), 1200);
+                  }}
+                  className="nv-btn nv-rim nv-small"
+                  title="Refrescar capa de radar ahora"
+                >
+                  <RefreshCw className={`!w-3.5 !h-3.5 ${isRadarRefreshing ? 'animate-spin' : ''}`} />
+                  Actualizar
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowRadarScale(!showRadarScale)}
+              className="w-full flex items-center justify-between px-4 pt-3.5 text-[11px] text-[var(--muted)] hover:text-[var(--on)] cursor-pointer"
+              aria-expanded={showRadarScale}
+            >
+              <span>Escala de reflectividad (dBZ)</span>
+              {showRadarScale ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </button>
+            {showRadarScale && (
+              <div className="mx-4 mt-2.5 p-2 rounded-xl bg-black/60 shadow-[inset_0_0_0_1px_rgb(var(--ice-rgb)/0.1)] flex justify-center">
+                <img
+                  src="/sab-assets/barraRadar.png"
+                  alt="Escala de reflectividad radar IDIGER (dBZ)"
+                  className="max-h-48 object-contain"
+                />
+              </div>
+            )}
           </div>
         )}
       </div>
 
-      {/* Radar Live & Animated Controls (Icon + Time only, matching reference styling) */}
+      {/* The radar's time: live, or the last hours playing */}
       {showRadar && currentSensorType === 5 && radarFrames.length > 0 && (
-        <div className="absolute top-3 left-3 sm:left-4 z-20 pointer-events-auto transition-all duration-200">
-          <div className="flex items-center gap-1 sm:gap-1.5 glass p-1.5 rounded-full shadow-xl border border-[#1d2938] text-slate-100">
-            {/* OPTION 1: LIVE (Amber glowing dot + Amber Time) */}
-            <button
-              type="button"
-              onClick={() => {
+        <div className="absolute top-3 left-[18px] z-10 w-[200px]">
+          <Segmented
+            label="Radar"
+            value={isLiveMode ? 'live' : 'loop'}
+            onChange={(v) => {
+              if (v === 'live') {
                 setIsLiveMode(true);
                 setIsPlayingRadar(false);
                 setActiveFrameIndex(radarFrames.length - 1);
-              }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer select-none shrink-0 ${
-                isLiveMode
-                  ? 'lit'
-                  : 'text-[#6f8091] hover:text-white hover:bg-[#152031]'
-              }`}
-              title={`En vivo: ${radarFrames[radarFrames.length - 1]?.timeStr || radarScanTime || ''}`}
-              aria-label="En vivo"
-            >
-              <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className={`inline-flex h-full w-full rounded-full bg-[#eb9438] ${isLiveMode ? 'animate-ping opacity-75 absolute' : 'opacity-40'}`}></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#eb9438]"></span>
-              </span>
-              <span className="font-mono text-xs font-bold text-[#eb9438]">
-                {radarFrames[radarFrames.length - 1]?.timeStr || radarScanTime || '--:--'}
-              </span>
-            </button>
-
-            {/* Separator */}
-            <div className="h-5 w-px bg-[#262e3e] shrink-0" />
-
-            {/* OPTION 2: ANIMATED (Play Icon + Time) */}
-            <button
-              type="button"
-              onClick={() => {
-                if (isLiveMode) {
-                  setIsLiveMode(false);
-                  setIsPlayingRadar(true);
-                } else {
-                  setIsPlayingRadar(!isPlayingRadar);
-                }
-              }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer select-none shrink-0 ${
-                !isLiveMode
-                  ? 'lit'
-                  : 'text-[#6f8091] hover:text-white hover:bg-[#152031]'
-              }`}
-              title={`Animado (2×): ${radarFrames[activeFrameIndex]?.timeStr || ''}`}
-              aria-label="Animado"
-            >
-              {isPlayingRadar ? (
-                <Pause className="w-3.5 h-3.5 text-[#eb9438] fill-current shrink-0" />
-              ) : (
-                <Play className="w-3.5 h-3.5 text-[#eb9438] fill-current shrink-0" />
-              )}
-              <span className="font-mono text-xs font-bold text-[#eb9438]">
-                {radarFrames[activeFrameIndex]?.timeStr || '--:--'}
-              </span>
-            </button>
-          </div>
+              } else if (isLiveMode) {
+                setIsLiveMode(false);
+                setIsPlayingRadar(true);
+                faces.flash('focused', 1400);
+              } else {
+                setIsPlayingRadar(!isPlayingRadar);
+              }
+            }}
+            options={[
+              {
+                value: 'live',
+                icon: <Radio />,
+                label: radarFrames[radarFrames.length - 1]?.timeStr || radarScanTime || '--:--',
+                title: 'En vivo',
+              },
+              {
+                value: 'loop',
+                icon: isPlayingRadar ? <Pause /> : <Play />,
+                label: radarFrames[activeFrameIndex]?.timeStr || '--:--',
+                title: 'Animado (2×)',
+              },
+            ]}
+          />
         </div>
       )}
     </div>

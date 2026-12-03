@@ -59,7 +59,7 @@ final class WeatherStatus {
 
         NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL_ID)
             .setSmallIcon(icon != 0 ? icon : android.R.drawable.ic_dialog_info)
-            .setColor(0xFFDF8B35)
+            .setColor(0xFF8FCBFF)
             .setContentTitle(tempText + "  •  Humedad " + humText)
             .setContentText(detailText)
             .setOngoing(true)
