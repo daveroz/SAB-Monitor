@@ -8,14 +8,25 @@ cd "$(dirname "$0")/.."
 npx cap sync android
 
 MANIFEST=android/app/src/main/AndroidManifest.xml
-add_perm() { grep -q "$1" "$MANIFEST" || sed -i "s#<application#<uses-permission android:name=\"$1\" />\n    <application#" "$MANIFEST"; }
+# add_perm NAME [extra attributes]
+add_perm() { grep -q "\"$1\"" "$MANIFEST" || sed -i "s#<application#<uses-permission android:name=\"$1\"${2:-} />\n    <application#" "$MANIFEST"; }
 add_perm android.permission.ACCESS_FINE_LOCATION
 add_perm android.permission.ACCESS_COARSE_LOCATION
+add_perm android.permission.ACCESS_BACKGROUND_LOCATION
 add_perm android.permission.POST_NOTIFICATIONS
 add_perm android.permission.USE_EXACT_ALARM
+add_perm android.permission.SCHEDULE_EXACT_ALARM ' android:maxSdkVersion="32"'
 add_perm android.permission.RECEIVE_BOOT_COMPLETED
+add_perm android.permission.WAKE_LOCK
+add_perm android.permission.FOREGROUND_SERVICE
+add_perm android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+add_perm android.permission.FOREGROUND_SERVICE_LOCATION
+add_perm android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
 # 5-minute refresh of the temperature/humidity notification (RainAlarm.java)
 grep -q 'RainAlarm' "$MANIFEST" || sed -i 's#</application>#    <receiver android:name=".RainAlarm" android:exported="false">\n            <intent-filter>\n                <action android:name="android.intent.action.BOOT_COMPLETED" />\n                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n            </intent-filter>\n        </receiver>\n    </application>#' "$MANIFEST"
+# The foreground service that holds the temperature/humidity notification and follows your location (WeatherService.java)
+grep -q 'WeatherService' "$MANIFEST" || sed -i 's#</application>#    <service android:name=".WeatherService" android:exported="false" android:foregroundServiceType="specialUse|location">\n            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Ongoing notification with the temperature and humidity at the weather station nearest to the user, refreshed every few minutes" />\n        </service>\n    </application>#' "$MANIFEST"
+grep -q 'android:foregroundServiceType="specialUse|location"' "$MANIFEST" || { echo "Could not add WeatherService to the manifest"; exit 1; }
 grep -q 'screenOrientation' "$MANIFEST" || sed -i 's#<activity#<activity android:screenOrientation="portrait"#' "$MANIFEST"
 
 # Launcher icon: Nova's crystal ball (drawn by scripts/make_icon.py into assets/android-icons): an adaptive icon with

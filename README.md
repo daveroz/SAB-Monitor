@@ -44,6 +44,25 @@ the page, the robot's face, which looks up when it rains somewhere and winks whe
   (`SABMap.tsx`), the legend card (`StationLegendTable.tsx`), a station's card (`StationDetailsModal.tsx`), and the
   tab bar (Lluvias, Temperatura, Humedad) in `App.tsx`.
 
+## The temperature and humidity notification
+
+A notification that stays in the shade with the temperature and humidity at the stations nearest to you (and the
+station's name), kept current with the app closed. It's the notification of a foreground service
+(`WeatherService.java`), so Android keeps the app running and lets it use the network in Doze:
+
+- It refreshes every 5 minutes: an exact alarm wakes the phone for it (`RainAlarm.java`), with the service's own timer
+  and a 15-minute WorkManager job (`RainWorker.java`) behind it, and right away when the screen comes on if the last
+  refresh is over 2 minutes old. Its time shows how old the readings are.
+- It follows you: the service listens to Android's low-power position (Wi-Fi and cell towers, plus any fix another app
+  gets) and refreshes as soon as you're 250 m from where its stations were picked. `Locations.java` keeps the best
+  recent position (the app's own GPS fix while it's open, or a newer one from Android).
+- A station that has stopped reporting (no reading in 3 hours) is skipped for the nearest one that still reports.
+
+The first time the app has your location it asks, once each, for location "all the time" (so the service can follow
+you even after a reboot, before you open the app again) and to turn off battery optimisation for the app (so Android
+doesn't hold back the refreshes). Some phones (Xiaomi, Huawei, Oppo, Samsung…) also have their own battery saver: set
+SAB Monitor to "no restrictions" / allow autostart there if the notification still stops updating.
+
 ## The app icon
 
 Nova's crystal ball, as Worldly's and LotoLab's, made a rain radar: the radar's rings cut in clear glass, its sweep in
