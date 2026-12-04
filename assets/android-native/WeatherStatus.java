@@ -1,10 +1,12 @@
 package com.sabbogota.idiger;
 
+import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Build;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
@@ -13,24 +15,81 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Keeps one ongoing (persistent) notification updated with the temperature and
- * humidity of the stations nearest to the last known location.
+ * The ongoing (persistent) notification with the temperature and humidity of the stations nearest to you. It's
+ * WeatherService's foreground notification while that runs; the checks update it in place.
  */
 final class WeatherStatus {
     static final String CHANNEL_ID = "weather-status";
-    private static final int NOTIFICATION_ID = 1001;
-    private static final String URL_BASE = "https://app.sab.gov.co/sab/ServletTipoSensores?idtiposensor=";
+    static final int NOTIFICATION_ID = 1001;
+    /** When the notification was last posted with new readings (ms). */
+    static final String KEY_POSTED = "wx_posted";
+    private static final String KEY_TITLE = "wx_title";
+    private static final String KEY_TEXT = "wx_text";
+    private static final String KEY_BIG = "wx_big";
 
     private WeatherStatus() {}
 
-    static String update(Context ctx, double lat, double lng) throws Exception {
-        JSONObject temp = nearestWithReading(URL_BASE + "1", lat, lng);
-        JSONObject hum = nearestWithReading(URL_BASE + "2", lat, lng);
+    static String update(Context ctx, Locations.Fix here, JSONArray temps, JSONArray hums) {
+        JSONObject temp = RainChecker.nearest(temps, here.lat, here.lng, true);
+        JSONObject hum = RainChecker.nearest(hums, here.lat, here.lng, true);
         if (temp == null && hum == null) return "no station data (temp and humidity both empty)"; // keep whatever is showing
 
         NotificationManagerCompat nm = NotificationManagerCompat.from(ctx);
         if (!nm.areNotificationsEnabled()) return "notifications are disabled in Android settings";
 
+        String tempText = temp != null
+            ? String.format(Locale.US, "%.1f °C", temp.optDouble("VALORLECTURA")) : "-- °C";
+        String humText = hum != null
+            ? String.format(Locale.US, "%d %%", Math.round(hum.optDouble("VALORLECTURA"))) : "-- %";
+        String title = tempText + "  •  Humedad " + humText;
+        String text;
+        String big = null;
+        if (temp == null || hum == null || sameStation(temp, hum)) {
+            JSONObject s = temp != null ? temp : hum;
+            text = join(" · ", name(s), prettyLocalidad(str(s, "LOCALIDAD")));
+        } else {
+            text = "Temp.: " + name(temp) + "  ·  Humedad: " + name(hum);
+            big = "Temperatura: " + nameAndPlace(temp) + "\nHumedad: " + nameAndPlace(hum);
+        }
+        long now = System.currentTimeMillis();
+        try {
+            nm.notify(NOTIFICATION_ID, build(ctx, title, text, big, now));
+        } catch (SecurityException e) {
+            return "SecurityException: notification permission not granted";
+        }
+        ctx.getSharedPreferences(RainChecker.PREFS, Context.MODE_PRIVATE).edit()
+            .putString(KEY_TITLE, title)
+            .putString(KEY_TEXT, text)
+            .putString(KEY_BIG, big)
+            .putLong(KEY_POSTED, now)
+            .putString("used_lat", String.valueOf(here.lat))
+            .putString("used_lng", String.valueOf(here.lng))
+            .apply();
+        return "posted: " + title + " / " + text;
+    }
+
+    /** The notification as last posted (for the service to show while it starts), or a placeholder. */
+    static Notification current(Context ctx) {
+        SharedPreferences p = ctx.getSharedPreferences(RainChecker.PREFS, Context.MODE_PRIVATE);
+        String title = p.getString(KEY_TITLE, null);
+        if (title == null) return build(ctx, "SAB Monitor", "Buscando la estación más cercana…", null, 0);
+        return build(ctx, title, p.getString(KEY_TEXT, ""), p.getString(KEY_BIG, null), p.getLong(KEY_POSTED, 0));
+    }
+
+    /** The position the notification's stations were picked for, or null. */
+    static double[] usedLocation(Context ctx) {
+        SharedPreferences p = ctx.getSharedPreferences(RainChecker.PREFS, Context.MODE_PRIVATE);
+        try {
+            String lat = p.getString("used_lat", null);
+            String lng = p.getString("used_lng", null);
+            if (lat == null || lng == null) return null;
+            return new double[] { Double.parseDouble(lat), Double.parseDouble(lng) };
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    static void ensureChannel(Context ctx) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel ch = new NotificationChannel(
                 CHANNEL_ID, "Temperatura y humedad", NotificationManager.IMPORTANCE_LOW);
@@ -38,21 +97,12 @@ final class WeatherStatus {
             ch.setShowBadge(false);
             ctx.getSystemService(NotificationManager.class).createNotificationChannel(ch);
         }
+    }
 
-        String tempText = temp != null
-            ? String.format(Locale.US, "%.1f °C", temp.optDouble("VALORLECTURA")) : "-- °C";
-        String humText = hum != null
-            ? String.format(Locale.US, "%d %%", Math.round(hum.optDouble("VALORLECTURA"))) : "-- %";
-
-        String tLoc = temp != null ? prettyLocalidad(temp.optString("LOCALIDAD", "")) : "";
-        String hLoc = hum != null ? prettyLocalidad(hum.optString("LOCALIDAD", "")) : "";
-        String place;
-        if (tLoc.isEmpty()) place = hLoc;
-        else if (hLoc.isEmpty() || hLoc.equals(tLoc)) place = tLoc;
-        else place = "Temp: " + tLoc + "  |  Humedad: " + hLoc;
-        final String detailText = place;
-
+    private static Notification build(Context ctx, String title, String text, String big, long when) {
+        ensureChannel(ctx);
         Intent open = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
+        if (open == null) open = new Intent(ctx, MainActivity.class);
         PendingIntent pi = PendingIntent.getActivity(
             ctx, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         int icon = ctx.getResources().getIdentifier("ic_stat_temp", "drawable", ctx.getPackageName());
@@ -60,23 +110,49 @@ final class WeatherStatus {
         NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL_ID)
             .setSmallIcon(icon != 0 ? icon : android.R.drawable.ic_dialog_info)
             .setColor(0xFF8FCBFF)
-            .setContentTitle(tempText + "  •  Humedad " + humText)
-            .setContentText(detailText)
+            .setContentTitle(title)
+            .setContentText(text)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setShowWhen(true)
-            .setWhen(System.currentTimeMillis())
+            .setShowWhen(when > 0) // "5 min": how old the readings are
+            .setWhen(when > 0 ? when : System.currentTimeMillis())
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .setContentIntent(pi);
-        try {
-            nm.notify(NOTIFICATION_ID, b.build());
-        } catch (SecurityException e) {
-            return "SecurityException: notification permission not granted";
-        }
-        return "posted: " + tempText + " / " + humText + " / " + place;
+        if (big != null && !big.isEmpty()) b.setStyle(new NotificationCompat.BigTextStyle().bigText(big));
+        return b.build();
     }
 
+    private static boolean sameStation(JSONObject a, JSONObject b) {
+        int ia = a.optInt("IDESTACION", -1);
+        int ib = b.optInt("IDESTACION", -1);
+        if (ia != -1 && ia == ib) return true;
+        return !name(a).isEmpty() && name(a).equalsIgnoreCase(name(b));
+    }
+
+    private static String name(JSONObject s) {
+        return str(s, "ESTACION");
+    }
+
+    private static String str(JSONObject s, String key) {
+        return s.isNull(key) ? "" : s.optString(key, "").trim();
+    }
+
+    /** "El Codito (Usaquén)" */
+    private static String nameAndPlace(JSONObject s) {
+        String place = prettyLocalidad(str(s, "LOCALIDAD"));
+        String name = name(s);
+        if (place.isEmpty()) return name;
+        if (name.isEmpty()) return place;
+        return name + " (" + place + ")";
+    }
+
+    private static String join(String sep, String a, String b) {
+        if (a.isEmpty()) return b;
+        if (b.isEmpty()) return a;
+        return a + sep + b;
+    }
 
     private static final String[] LOCALIDADES = {
         "Usaquén", "Chapinero", "Santa Fe", "San Cristóbal", "Usme", "Tunjuelito", "Bosa",
@@ -103,24 +179,5 @@ final class WeatherStatus {
 
     private static String stripAccents(String s) {
         return java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}+", "");
-    }
-
-    private static JSONObject nearestWithReading(String url, double lat, double lng) throws Exception {
-        JSONArray arr = new JSONObject(RainChecker.httpGet(url)).getJSONArray("TipoSensores");
-        JSONObject nearest = null;
-        double best = Double.MAX_VALUE;
-        for (int i = 0; i < arr.length(); i++) {
-            JSONObject s = arr.getJSONObject(i);
-            double sLat = s.optDouble("LATITUD", 0);
-            double sLng = s.optDouble("LONGITUD", 0);
-            double val = s.optDouble("VALORLECTURA", Double.NaN);
-            if (Double.isNaN(sLat) || Double.isNaN(sLng) || (sLat == 0 && sLng == 0) || Double.isNaN(val)) continue;
-            double d = RainChecker.distance(lat, lng, sLat, sLng);
-            if (d < best) {
-                best = d;
-                nearest = s;
-            }
-        }
-        return nearest;
     }
 }
