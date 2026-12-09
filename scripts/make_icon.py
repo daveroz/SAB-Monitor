@@ -1,6 +1,6 @@
 """SAB Monitor's app icon, in Nova 2's app icon family (Nova_Visuals' tools/app_icon.py, copied beside this file as
-scripts/app_icon.py): on black, a weather radar drawn in one light grey line (two range rings), its sweep in clay,
-and the light's small bright point on a rain cell it has just found.
+scripts/app_icon.py): on black, a weather radar drawn in one light grey line (two range rings) and its sweep in
+clay.
 
 Writes, from the repository root (needs numpy and Pillow):
   assets/android-icons/mipmap-*dpi/          the adaptive icon's layers (ic_launcher_{background,foreground}.webp) and

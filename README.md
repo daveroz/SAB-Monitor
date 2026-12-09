@@ -74,8 +74,7 @@ SAB Monitor to "no restrictions" / allow autostart there if the notification sti
 ## The app icon
 
 A weather radar in Nova 2's app icon family (the same family as the trip planner's, LotoLab's, Worldly's…): on black,
-two range rings in one light grey line, the sweep in clay, and the light's small bright point on a rain cell it has
-just found. `scripts/make_icon.py` draws it with `scripts/app_icon.py` (Nova_Visuals' `tools/app_icon.py`; numpy and
+two range rings in one light grey line and the sweep in clay. `scripts/make_icon.py` draws it with `scripts/app_icon.py` (Nova_Visuals' `tools/app_icon.py`; numpy and
 Pillow) and writes the adaptive icon's layers, its themed (monochrome) version and the older launchers' icons into
 `assets/android-icons/` (which `scripts/android-setup.sh` copies into the Android project), and the web app's icons
 into `public/`. Run `python3 scripts/make_icon.py` from the repository root after changing it.
