@@ -27,20 +27,28 @@ signed with another key (an older build): uninstall it once and install the new 
 
 Install on a phone: allow "install unknown apps", then open the APK.
 
-## The look: Nova
+## The look: Nova 2, the driver display
 
-Since 2.0 the app is drawn in [Nova](https://github.com/daveroz/Nova_Visuals), the visual language of Worldly and
-LotoLab: a black room; cards of smoky navy glass you see by their edges (an icy rim lit at the top left, a bevel
-inside it, one glint), frosted over the map; one colour of light, Worldly's ice (#8FCBFF). Amber means "needs a look"
-(rain now, a station raining near you), green "fine"; the map's official IDIGER symbols keep their colours.
-Futura 100 in spaced capitals where it acts, sentences where you read; big readings in polished silver. At the head of
-the page, the robot's face, which looks up when it rains somewhere and winks when you change tabs.
+Since 3.0 the app is drawn in [Nova 2](https://github.com/daveroz/Nova_Visuals), the driver display: black and steps
+of grey, square corners, thin grey frames, one accent (clay #C18B68) on what's chosen and on the line under a figure.
+Sage means "fine"; clay with a word means "needs a look" (rain now, a station raining near you); the map's official
+IDIGER symbols keep their colours, and the base map is turned to greys. Futura 100: bold spaced capitals for what acts
+and names, sentences for what's read.
 
-- `src/index.css`: Nova's tokens and kit (its `tokens/nova.css`, prefixed `nv-`): glass cards, rims, dark and lit
-  buttons, chips, discs, lists, the segmented control, the slider, the frosted bars and tab bar.
-- `src/nova/`: the face (`face.js` + `eyes.json`, Nova's own) and its React wrapper `Face.tsx`; `Segmented.tsx`.
+A station's card opens on its reading as a driver display: the figure (today's rain, the temperature, the humidity)
+with four framed readouts round it. As it opens, a small bright point runs along each frame and leaves its line
+behind, the clay lines draw out from the middle and the figure counts up, all settled 1.2 s after your finger touched
+the station. Changing tab, a light glides along the tab bar; a switch's frame slides to your choice with a glint
+through it; a round button's ring lights once round. Buttons, tabs and switches give a light tick (the phone's own
+touch feedback, so it follows the phone's setting). With "remove animations" on, nothing moves.
+
+- `src/index.css`: Nova's tokens and kit (its `tokens/nova.css`, prefixed `nv-`): cards, buttons, readings, lists,
+  the switch, the slider, the bars and tab bar, the driver display; Tailwind's colours and corners mapped to Nova's.
+- `src/nova/`: `motion.js` (Nova's motion, as in Nova_Visuals), `kit.ts` (the tick, the touch's time, the ring),
+  `Readout.tsx` (a display's framed readout), `Segmented.tsx` (the switch: tap or swipe).
+- `assets/android-native/FeelPlugin.java`: the tick, through Android's haptic feedback.
 - `public/fonts/`: Futura 100 Text Medium and Bold.
-- The page: `Header.tsx` (face, name, a line, refresh; status chips), the map with its round buttons and glass panels
+- The page: `Header.tsx` (kicker, name, a line, refresh; framed readings), the map with its round buttons and panels
   (`SABMap.tsx`), the legend card (`StationLegendTable.tsx`), a station's card (`StationDetailsModal.tsx`), and the
   tab bar (Lluvias, Temperatura, Humedad) in `App.tsx`.
 
@@ -65,11 +73,12 @@ SAB Monitor to "no restrictions" / allow autostart there if the notification sti
 
 ## The app icon
 
-Nova's crystal ball, as Worldly's and LotoLab's, made a rain radar: the radar's rings cut in clear glass, its sweep in
-the ice light, a raindrop in polished silver on the centre disc and one blip in amber: rain found. `scripts/make_icon.py`
-draws it (numpy and Pillow) and writes the adaptive icon's layers, its themed (monochrome) version and the older
-launchers' icons into `assets/android-icons/` (which `scripts/android-setup.sh` copies into the Android project), and
-the web app's icons into `public/`. Run `python3 scripts/make_icon.py` from the repository root after changing it.
+A weather radar in Nova 2's app icon family (the same family as the trip planner's, LotoLab's, Worldly's…): on black,
+two range rings in one light grey line, the sweep in clay, and the light's small bright point on a rain cell it has
+just found. `scripts/make_icon.py` draws it with `scripts/app_icon.py` (Nova_Visuals' `tools/app_icon.py`; numpy and
+Pillow) and writes the adaptive icon's layers, its themed (monochrome) version and the older launchers' icons into
+`assets/android-icons/` (which `scripts/android-setup.sh` copies into the Android project), and the web app's icons
+into `public/`. Run `python3 scripts/make_icon.py` from the repository root after changing it.
 
 The version (`package.json`) becomes the Android app's version name and code.
 

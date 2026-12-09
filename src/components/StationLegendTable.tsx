@@ -190,7 +190,7 @@ export const StationLegendTable: React.FC<StationLegendTableProps> = ({
 
       {!isCollapsed && (
         <div className="max-h-[58vh] overflow-y-auto pb-3 nv-page-in">
-          <div className="mx-4 h-[0.7px] bg-[rgb(var(--ice-rgb)/0.07)]" />
+          <div className="mx-4 h-px bg-[var(--div)]" />
 
           {currentSensorType === 1 && (
             <>

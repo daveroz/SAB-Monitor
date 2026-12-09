@@ -45,7 +45,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
             <p className="nv-hint pt-5">Recárgala para volver a los datos en vivo.</p>
             {this.state.error && (
-              <div className="mt-4 p-3 rounded-xl bg-black/50 shadow-[inset_0_0_0_1px_rgb(var(--ice-rgb)/0.1)] text-[11px] text-left text-[var(--muted)] overflow-x-auto max-h-32">
+              <div className="mt-4 p-3 rounded-xl bg-black/50 shadow-[inset_0_0_0_1px_var(--edge)] text-[11px] text-left text-[var(--muted)] overflow-x-auto max-h-32">
                 {this.state.error.message}
               </div>
             )}

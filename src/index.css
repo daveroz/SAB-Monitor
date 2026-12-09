@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 /*
- * Nova, Worldly's visual language (github.com/daveroz/Nova_Visuals), for SAB Monitor.
+ * Nova 2, the driver display (github.com/daveroz/Nova_Visuals), for SAB Monitor.
  *
- * A black room. Cards of smoky navy glass seen by their edges: an icy hairline rim lit at the top left, a bevel inside
- * it, one glint. One colour of light, Worldly's ice. Amber means "needs a look" (rain now), green "fine"; the map's
- * official IDIGER symbols keep their own colours. Futura 100 in spaced capitals where it acts, sentences where you read.
- * The kit's classes are tokens/nova.css's, prefixed nv-.
+ * Black and steps of grey, square edges, thin grey frames, one accent (clay) on what's chosen. Sage means fine, clay
+ * with a word needs a look; the map's official IDIGER symbols keep their own colours. Futura 100: bold capitals for
+ * what acts and names, sentences for what's read. Every animation ends within 1.2 s of the touch; buttons and
+ * switches tick under the finger. The kit's classes are tokens/nova.css's, prefixed nv-.
  */
 
 @font-face {
@@ -27,77 +27,109 @@
 @theme {
   --font-sans: "Futura 100", "Jost", "Futura", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Futura 100", "Jost", "Futura", ui-sans-serif, system-ui, sans-serif;
-  /* Nova's neutrals in place of Tailwind's slate: on, text, soft text, muted, dim, down to the glass. */
-  --color-slate-50: #f4f7fa;
-  --color-slate-100: #eef4f8;
-  --color-slate-200: #c9d4dd;
-  --color-slate-300: #aebbc8;
-  --color-slate-400: #8fa0b3;
-  --color-slate-500: #6f8091;
-  --color-slate-600: #4a5566;
-  --color-slate-700: #2a2f39;
-  --color-slate-800: #1e222a;
-  --color-slate-900: #10131a;
-  --color-slate-950: #090b12;
-  /* Amber is a signal: needs a look. */
-  --color-amber-300: #f0ae6a;
-  --color-amber-400: #eb9438;
-  --color-amber-500: #e08a33;
+  /* Square: every corner Tailwind would round is square; rounded-full stays round (dots, round buttons). */
+  --radius: 0;
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+  /* Nova's greys in place of Tailwind's slate, ink down to the well. */
+  --color-white: #f2f2f2;
+  --color-slate-50: #f2f2f2;
+  --color-slate-100: #e6e6e6;
+  --color-slate-200: #cccccc;
+  --color-slate-300: #b2b2b2;
+  --color-slate-400: #8f8f8f;
+  --color-slate-500: #737373;
+  --color-slate-600: #4d4d4d;
+  --color-slate-700: #333333;
+  --color-slate-800: #1f1f1f;
+  --color-slate-900: #111111;
+  --color-slate-950: #0a0a0a;
+  /* No blue: what was the light (cyan, sky, blue) is grey, its buttons ink; indigo, deep grey. */
+  --color-cyan-200: #e6e6e6;
+  --color-cyan-300: #cccccc;
+  --color-cyan-400: #b2b2b2;
+  --color-cyan-800: #333333;
+  --color-sky-400: #b2b2b2;
+  --color-teal-400: #b2b2b2;
+  --color-blue-200: #cccccc;
+  --color-blue-300: #cccccc;
+  --color-blue-400: #b2b2b2;
+  --color-blue-500: #cccccc;
+  --color-blue-600: #f2f2f2;
+  --color-blue-700: #333333;
+  --color-blue-800: #262626;
+  --color-blue-900: #1a1a1a;
+  --color-blue-950: #111111;
+  --color-indigo-950: #111111;
+  /* Needs a look: clay, always with an icon and a word. Amber, orange, rose and red all become it. */
+  --color-amber-200: #e3c9b5;
+  --color-amber-300: #d6a98a;
+  --color-amber-400: #c18b68;
+  --color-amber-500: #c18b68;
+  --color-amber-600: #a96c49;
+  --color-amber-800: #5e3e2b;
+  --color-amber-900: #3f2a1d;
+  --color-amber-950: #22170f;
+  --color-orange-400: #c18b68;
+  --color-rose-300: #d6a98a;
+  --color-rose-400: #c18b68;
+  --color-rose-500: #c18b68;
+  --color-rose-600: #a96c49;
+  --color-rose-700: #7a4f35;
+  --color-rose-900: #3f2a1d;
+  --color-rose-950: #22170f;
+  --color-red-400: #c18b68;
+  --color-red-500: #c18b68;
+  /* Fine: sage. */
+  --color-emerald-400: #aaa58c;
+  --color-emerald-700: #7a765f;
+  --color-green-400: #aaa58c;
 }
 
 :root {
-  /* surfaces */
-  --room: #000000;
-  --glass: #090b12;
-  --glass-rgb: 9 11 18;
-  --glass-opacity: 0.96;
-  --ice: #e2eeff;
-  --ice-rgb: 226 238 255;
-  /* text */
-  --text: #eef4f8;
-  --text-soft: #c9d4dd;
-  --muted: #8fa0b3;
-  --dim: #6f8091;
-  --on: #f4f7fa;
-  --off: #7d8899;
-  --eyes: #f5f4fa;
-  /* signals */
-  --green: #34d399;
-  --amber: #eb9438;
-  --amber-rgb: 235 148 56;
-  /* parts */
-  --track: #10131a;
-  --pill-top: #2c313b;
-  --pill-bottom: #22262e;
-  --disc: #1e222a;
-  --allow: #2a2f39;
-  --light-pill: #eef2f7;
-  --ink: #0b0d12;
-  /* the light: Worldly's ice */
-  --light-key: #8fcbff;
-  --light-key-rgb: 143 203 255;
-  --light-hot: #e9f6ff;
-  --light-deep: #2f7fe8;
-  --light-line: #add6f8;
-  --light-quiet: #b3d1ea;
-  --light-lit-fill: #8fcbff;
-  --light-lit-rim-rgb: 210 230 245;
-  --light-on-lit: #0b0a12;
-  --light-dark-fill: #191f2c;
-  --light-dark-rim-rgb: 221 236 254;
-  /* shape */
-  --r-control: 12px;
-  --r-card: 22px;
-  --r-track: 14px;
-  /* motion */
-  --ease-decel: cubic-bezier(0.15, 0.65, 0.3, 1);
-  --ease-inout: cubic-bezier(0.42, 0, 0.58, 1);
-  /* the frost in the glass */
-  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.07 -0.028'/></filter><rect width='128' height='128' filter='url(%23n)'/></svg>");
-  /* the room's light reflected in the glass, slanting across its top right */
-  --reflection: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><defs><linearGradient id='a' x1='60' x2='78' y1='0' y2='0' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='%23fff' stop-opacity='0'/><stop offset='.3' stop-color='%23fff' stop-opacity='.035'/><stop offset='.7' stop-color='%23fff' stop-opacity='.019'/><stop offset='1' stop-color='%23fff' stop-opacity='0'/></linearGradient><linearGradient id='d' x1='0' x2='0' y1='0' y2='62' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='%23fff'/><stop offset='1' stop-color='%23fff' stop-opacity='0'/></linearGradient><mask id='m'><rect width='100' height='100' fill='url(%23d)'/></mask></defs><polygon points='60,0 78,0 48,62 30,62' fill='url(%23a)' mask='url(%23m)'/></svg>");
-  /* the glint where the top left corner catches the light */
-  --glint: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><defs><radialGradient id='h'><stop offset='0' stop-color='%23DCEBFF' stop-opacity='.5'/><stop offset='.3' stop-color='%23DCEBFF' stop-opacity='.13'/><stop offset='1' stop-color='%23DCEBFF' stop-opacity='0'/></radialGradient><linearGradient id='s' x1='0' x2='1'><stop offset='0' stop-color='%239CCBFF' stop-opacity='0'/><stop offset='.5' stop-color='%23F4F8FF' stop-opacity='.55'/><stop offset='1' stop-color='%239CCBFF' stop-opacity='0'/></linearGradient><linearGradient id='r' x1='0' x2='1'><stop offset='0' stop-color='%239CCBFF' stop-opacity='0'/><stop offset='.5' stop-color='%23F4F8FF' stop-opacity='.24'/><stop offset='1' stop-color='%239CCBFF' stop-opacity='0'/></linearGradient><linearGradient id='v' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%239CCBFF' stop-opacity='0'/><stop offset='.5' stop-color='%23F4F8FF' stop-opacity='.22'/><stop offset='1' stop-color='%239CCBFF' stop-opacity='0'/></linearGradient></defs><circle cx='9.1' cy='4.4' r='8.8' fill='url(%23h)'/><rect x='-4.6' y='3.8' width='27.4' height='1.2' rx='.6' fill='url(%23s)' transform='rotate(-36 9.1 4.4)'/><rect x='2.1' y='3.95' width='14' height='.8' fill='url(%23r)'/><rect x='8.7' y='-2.6' width='.8' height='14' fill='url(%23v)'/><ellipse cx='9.1' cy='4.4' rx='2.4' ry='.9' fill='%23FFFFFF' fill-opacity='.85' transform='rotate(-36 9.1 4.4)'/></svg>");
+  /* black and greys, darkest to lightest */
+  --bg: #000000;
+  --sunk: #0a0a0a;
+  --card: #111111;
+  --press: #181818;
+  --div: #262626;
+  --edge: #333333;
+  --ring: #4d4d4d;
+  --tick: #737373;
+  --label: #8f8f8f;
+  --soft: #b2b2b2;
+  --ink: #f2f2f2;
+  --cell-1: #141414;
+  --cell-2: #1f1f1f;
+  --cell-3a: #121212;
+  --cell-3b: #1a1a1a;
+  --cell-3c: #232323;
+  /* the accent and the signals */
+  --accent: #c18b68;
+  --ok: #aaa58c;
+  --warn: #c18b68;
+  /* the names the app's components use */
+  --room: var(--bg);
+  --text: var(--ink);
+  --text-soft: var(--soft);
+  --muted: var(--label);
+  --dim: var(--tick);
+  --on: var(--ink);
+  --off: var(--label);
+  --green: var(--ok);
+  --amber: var(--warn);
+  --amber-rgb: 193 139 104;
+  --ice-rgb: 242 242 242;
+  --light-key: var(--accent);
+  /* motion: every animation ends within 1.2 s of the touch */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --slide: 460ms;
   color-scheme: dark;
 }
 
@@ -110,227 +142,161 @@ textarea {
   font-family: var(--font-sans);
 }
 body {
-  background: var(--room);
-  color: var(--text);
+  background: var(--bg);
+  color: var(--ink);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   font-synthesis: none;
 }
+button {
+  -webkit-tap-highlight-color: transparent;
+}
 
-/* Lucide's icons drawn like Nova's: 1.7 units on a 24 grid, round ends. */
+/* Lucide's icons drawn like Nova's: thin lines, square ends, sharp corners. */
 .lucide {
-  stroke-width: 1.7;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
 
 button:focus-visible,
 a:focus-visible,
 [role="button"]:focus-visible {
-  outline: 1px solid var(--light-key);
+  outline: 1.5px solid var(--accent);
   outline-offset: 2px;
 }
 
 @layer components {
-  /* ---------------------------------------------------------------- glass: cards and dialogs */
-  /* The fill: the black warming to the right into a hint of the light, a sheen along the top, the icy sheen at the
-     top left, the frost, the room's light reflected, the glint at the corner. */
+  /* ---------------------------------------------------------------- cards and dialogs */
+  /* A #111 square. Over the map a hairline keeps it apart from the tiles. */
   .nv-card {
-    --o: var(--glass-opacity);
-    --r: var(--r-card);
-    --warm: color-mix(in srgb, var(--glass) 91%, var(--light-deep));
     position: relative;
-    border-radius: var(--r);
-    isolation: isolate;
-    color: var(--text);
-    background:
-      var(--glint) 0 0 / calc(var(--r) * 2) calc(var(--r) * 2) no-repeat,
-      var(--reflection) 0 0 / 100% 100% no-repeat,
-      var(--grain),
-      radial-gradient(circle at 10% 8%, rgb(var(--ice-rgb) / calc(0.055 * var(--o))), transparent 55%),
-      linear-gradient(180deg, rgb(255 255 255 / 0.059), transparent 44px),
-      radial-gradient(circle at 96% 22%, rgb(var(--light-key-rgb) / 0.03), transparent 60%),
-      linear-gradient(90deg,
-        rgb(var(--glass-rgb) / var(--o)) 0%,
-        color-mix(in srgb, color-mix(in srgb, var(--glass) 82%, var(--warm)) calc(var(--o) * 100%), transparent) 45%,
-        color-mix(in srgb, var(--warm) calc(var(--o) * 100%), transparent) 100%);
-    box-shadow: 0 14px 34px rgb(0 0 0 / 0.55);
-    /* Over the map the glass is frosted: what's behind it blurs away. */
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-  }
-  /* The rim: a hairline of glass all round, lit icy round the top left corner, brightest at the glint. */
-  .nv-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    pointer-events: none;
-    z-index: 2;
-    background:
-      radial-gradient(calc(var(--r) * 1.4) at calc(var(--r) * 0.41) calc(var(--r) * 0.2), rgb(246 250 255 / 0.8), rgb(220 235 255 / 0.25) 40%, transparent),
-      radial-gradient(calc(var(--r) * 2.2) at calc(var(--r) * 0.41) calc(var(--r) * 0.2), rgb(124 214 255 / 0.3), transparent),
-      radial-gradient(min(60%, calc(var(--r) * 7)) at 0 0, rgb(var(--ice-rgb) / 0.5), rgb(var(--ice-rgb) / 0.16) 35%, transparent),
-      linear-gradient(rgb(var(--ice-rgb) / 0.13), rgb(var(--ice-rgb) / 0.13));
-    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  }
-  /* The bevel: the glass's other face seen through its thickness, a fainter line inside. */
-  .nv-card::after {
-    content: "";
-    position: absolute;
-    inset: 2.5px;
-    border-radius: calc(var(--r) - 2.5px);
-    padding: 0.7px;
-    pointer-events: none;
-    z-index: 2;
-    background:
-      radial-gradient(min(36%, calc(var(--r) * 4.2)) at 0 0, rgb(var(--ice-rgb) / 0.16), rgb(var(--ice-rgb) / 0.05) 50%, transparent),
-      linear-gradient(rgb(var(--ice-rgb) / 0.035), rgb(var(--ice-rgb) / 0.035));
-    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    box-shadow: inset 1.2px 1.2px 2px -0.6px rgb(var(--ice-rgb) / 0.1);
+    border-radius: 0;
+    color: var(--ink);
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--div);
   }
   .nv-card.nv-dialog {
-    --o: 0.98;
-  }
-  .nv-card.nv-small {
-    --r: 16px;
+    box-shadow: inset 0 0 0 1px var(--edge);
   }
 
-  /* ---------------------------------------------------------------- frosted bars */
-  /* The map blurs through under a dark tint, a hairline along the edge that meets it. */
+  /* ---------------------------------------------------------------- bars */
+  /* Black, a #333 line along the edge that meets the page. */
   .nv-bar {
-    -webkit-backdrop-filter: blur(22px);
-    backdrop-filter: blur(22px);
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 60%), rgb(20 23 30 / 0.74);
+    background: var(--bg);
   }
   .nv-bar.nv-top {
-    box-shadow: inset 0 -0.8px 0 rgb(var(--ice-rgb) / 0.11);
+    box-shadow: inset 0 -1px 0 var(--edge);
   }
   .nv-bar.nv-bottom {
-    box-shadow: inset 0 0.8px 0 rgb(var(--ice-rgb) / 0.11);
+    box-shadow: inset 0 1px 0 var(--edge);
   }
 
-  /* ---------------------------------------------------------------- a glass rim on anything */
-  /* Light caught by the edge, brightest at the top left, almost nothing across the top middle and bottom left, back,
-     softer, at the bottom right; one colour (--rim-rgb), strengths --a0..--a6 along 135deg. */
+  /* Nova 1's glass rims are gone; the class is kept so old markup still lays out. */
   .nv-rim {
     position: relative;
   }
-  .nv-rim::after,
-  .nv-rim::before {
-    content: "";
-    position: absolute;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(135deg,
-      rgb(var(--rim-rgb) / calc(var(--a0) * var(--k, 1))) 0%, rgb(var(--rim-rgb) / calc(var(--a1) * var(--k, 1))) 20%,
-      rgb(var(--rim-rgb) / calc(var(--a2) * var(--k, 1))) 35%, rgb(var(--rim-rgb) / calc(var(--a3) * var(--k, 1))) 50%,
-      rgb(var(--rim-rgb) / calc(var(--a4) * var(--k, 1))) 65%, rgb(var(--rim-rgb) / calc(var(--a5) * var(--k, 1))) 80%,
-      rgb(var(--rim-rgb) / calc(var(--a6) * var(--k, 1))) 100%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  }
-  .nv-rim::after {
-    inset: 0;
-    padding: var(--rim-w, 1.2px);
-  }
-  .nv-rim::before {
-    inset: calc(var(--rim-w, 1.2px) * 2.3);
-    padding: max(0.7px, calc(var(--rim-w, 1.2px) * 0.6));
-    --k: 0.35;
-  }
 
   /* ---------------------------------------------------------------- buttons */
-  /* Solid, with a glass rim; 12 px corners; dark, or lit in the light when on. No glow under any of them. */
+  /* Square, a 1 px line, capitals; lit, the one main action, filled in ink. */
   .nv-btn {
-    --fill: var(--light-dark-fill);
-    --rim-rgb: var(--light-dark-rim-rgb);
-    --a0: 0.27; --a1: 0.2; --a2: 0.06; --a3: 0.03; --a4: 0.06; --a5: 0.13; --a6: 0.15;
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    min-height: 40px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: var(--r-control);
-    font: 700 10px/1 var(--font-sans);
-    letter-spacing: 0.16em;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--ring);
+    border-radius: 0;
+    font: 700 12px/1 var(--font-sans);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--text-soft);
-    background: linear-gradient(135deg, color-mix(in srgb, var(--fill) 93%, var(--ice)), color-mix(in srgb, var(--fill) 86%, #000));
+    color: var(--ink);
+    background: var(--bg);
     cursor: pointer;
-    transition: color 160ms var(--ease-decel);
   }
   .nv-btn .lucide {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
   }
   .nv-btn:active {
-    --fill: color-mix(in srgb, var(--light-dark-fill) 94%, #fff);
+    background: var(--press);
   }
   .nv-btn:disabled {
-    opacity: 0.55;
+    opacity: 0.35;
     cursor: default;
   }
   .nv-btn.nv-lit {
-    --fill: var(--light-lit-fill);
-    --rim-rgb: var(--light-lit-rim-rgb);
-    --a0: 0.8; --a1: 0.66; --a2: 0.36; --a3: 0.28; --a4: 0.34; --a5: 0.5; --a6: 0.56;
-    color: var(--light-on-lit);
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #000;
   }
   .nv-btn.nv-lit:active {
-    --fill: color-mix(in srgb, var(--light-lit-fill) 86%, #000);
+    background: var(--soft);
+    border-color: var(--soft);
   }
+  /* An icon in a 44 px circle, a 1 px ring; pressed, a light runs once round the ring. */
   .nv-btn.nv-round {
     width: 44px;
+    height: 44px;
     min-height: 44px;
     padding: 0;
     border-radius: 50%;
+    flex: none;
+  }
+  .nv-btn.nv-round::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    background: conic-gradient(rgb(255 255 255 / 0) 0deg, rgb(255 255 255 / 0.95) 50deg, var(--accent) 70deg, rgb(255 255 255 / 0) 110deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
   }
   .nv-btn.nv-round .lucide {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
   }
   .nv-btn.nv-small {
-    min-height: 32px;
+    min-height: 34px;
     padding: 0 12px;
-    font-size: 8.8px;
+    font-size: 11px;
   }
 
-  /* A small dark pill (a status in the head). */
+  /* A reading in the head: a square framed cell. */
   .nv-chip {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 30px;
-    padding: 0 13px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--allow);
-    color: var(--on);
-    font: 500 11px/1 var(--font-sans);
-    box-shadow: inset 0 0 0 0.8px rgb(var(--ice-rgb) / 0.12);
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--edge);
+    border-radius: 0;
+    background: var(--cell-1);
+    color: var(--ink);
+    font: 500 12px/1 var(--font-sans);
     white-space: nowrap;
   }
   button.nv-chip {
     cursor: pointer;
   }
   button.nv-chip:active {
-    background: #363c48;
+    background: var(--press);
   }
   .nv-chip .lucide {
     width: 14px;
     height: 14px;
-    color: var(--text-soft);
+    color: var(--soft);
   }
   .nv-chip b {
     font-weight: 700;
   }
 
-  /* An icon disc: dark glass, a faint icy line round it. */
+  /* An icon in a ring. */
   .nv-disc {
     display: inline-grid;
     place-items: center;
@@ -338,78 +304,59 @@ a:focus-visible,
     height: 42px;
     border-radius: 50%;
     flex: none;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--disc) 93%, var(--ice)), color-mix(in srgb, var(--disc) 86%, #000));
-    box-shadow: inset 0 0 0 0.8px rgb(var(--ice-rgb) / 0.12);
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--ring);
   }
   .nv-disc .lucide {
-    width: 21px;
-    height: 21px;
-    color: var(--text);
-  }
-
-  /* The face in its disc, a ring of glass round it. */
-  .nv-face-disc {
-    position: relative;
-    width: 46px;
-    height: 46px;
-    flex: none;
-    --rim-rgb: var(--ice-rgb);
-    --a0: 0.75; --a1: 0.55; --a2: 0.28; --a3: 0.2; --a4: 0.26; --a5: 0.42; --a6: 0.5;
-    --rim-w: 1.3px;
-    border-radius: 50%;
-  }
-  .nv-face-disc .nv-disc {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .nv-face-disc .nv-face {
-    position: absolute;
-    inset: 0;
-    cursor: pointer;
+    width: 19px;
+    height: 19px;
+    color: var(--soft);
   }
 
   /* ---------------------------------------------------------------- text */
-  .nv-title {
-    font: 700 18.5px/1.15 var(--font-sans);
+  .nv-kicker {
+    font: 500 11px/1.2 var(--font-sans);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--text);
+    color: var(--label);
+    margin: 0;
+  }
+  .nv-title {
+    font: 700 26px/1 var(--font-sans);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
     margin: 0;
   }
   .nv-sub {
-    font: 500 11px/1.3 var(--font-sans);
-    color: var(--muted);
-    margin: 2px 0 0;
+    font: 400 13px/1.35 var(--font-sans);
+    color: var(--soft);
+    margin: 4px 0 0;
   }
   .nv-section {
-    font: 700 8.8px/1 var(--font-sans);
-    letter-spacing: 0.2em;
+    font: 700 12px/1 var(--font-sans);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--soft);
     margin: 0;
   }
   .nv-hint {
-    font: 500 10px/1.55 var(--font-sans);
-    color: var(--dim);
+    font: 400 12px/1.5 var(--font-sans);
+    color: var(--label);
     margin: 0;
   }
   .nv-label {
-    font: 700 8.5px/1 var(--font-sans);
-    letter-spacing: 0.22em;
+    font: 500 10px/1.1 var(--font-sans);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--label);
   }
-  /* Big figures in polished silver. */
+  /* Big figures: Bold, ink, tabular. */
   .nv-chrome {
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1;
-    color: #fff;
-    background: linear-gradient(180deg, #ffffff 18%, #e6eaf0 48%, #a3acb8 88%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+    color: var(--ink);
   }
 
   /* ---------------------------------------------------------------- lists */
@@ -417,8 +364,9 @@ a:focus-visible,
     position: relative;
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 12px 14px 12px 16px;
+    gap: 12px;
+    padding: 12px 16px;
+    min-height: 56px;
     width: 100%;
     text-align: left;
     background: none;
@@ -431,215 +379,405 @@ a:focus-visible,
     top: 0;
     left: 16px;
     right: 16px;
-    height: 0.7px;
-    background: rgb(var(--ice-rgb) / 0.07);
+    height: 1px;
+    background: var(--div);
   }
   button.nv-row {
     cursor: pointer;
   }
+  button.nv-row:active {
+    background: var(--press);
+  }
+  /* What's chosen: the lit frame. */
   .nv-row.nv-chosen {
-    background: rgb(168 180 196 / 0.09);
+    background: rgb(255 255 255 / 0.06);
+    box-shadow: inset 0 0 0 1px var(--soft);
+  }
+  .nv-row.nv-chosen::before,
+  .nv-row.nv-chosen + .nv-row::before {
+    display: none;
   }
   .nv-row .nv-words {
     flex: 1;
     min-width: 0;
   }
   .nv-row .nv-name {
-    font: 500 12.5px/1.25 var(--font-sans);
-    color: var(--text);
+    font: 400 15px/1.25 var(--font-sans);
+    color: var(--ink);
+  }
+  .nv-row.nv-chosen .nv-name {
+    font-weight: 700;
   }
   .nv-row .nv-detail {
-    font: 500 10px/1.4 var(--font-sans);
-    color: var(--muted);
-    margin-top: 2px;
+    font: 400 12px/1.4 var(--font-sans);
+    color: var(--soft);
+    margin-top: 3px;
   }
   .nv-row .nv-value {
-    font: 500 12px/1 var(--font-sans);
-    color: var(--text-soft);
+    font: 500 14px/1 var(--font-sans);
+    color: var(--ink);
     padding: 0 2px 0 8px;
     white-space: nowrap;
   }
   .nv-row > .lucide {
     width: 20px;
     height: 20px;
-    color: var(--text-soft);
+    color: var(--soft);
     flex: none;
   }
+  /* A status: a small square, its word beside it. */
   .nv-dot {
     width: 8px;
     height: 8px;
-    border-radius: 50%;
-    background: var(--green);
+    border-radius: 0;
+    background: var(--ok);
     flex: none;
   }
   .nv-dot.nv-attention {
-    background: var(--amber);
+    background: var(--warn);
   }
   .nv-dot.nv-idle {
-    background: var(--off);
+    background: var(--ring);
   }
 
-  /* ---------------------------------------------------------------- the segmented control */
-  /* A recessed track, the options side by side, the chosen one white on a raised pill that slides to it (240 ms). */
+  /* ---------------------------------------------------------------- the switch, after the car's mode selector */
+  /* Cells stepping from black to grey, a lit frame that slides to the choice (a glint runs through it), the chosen
+     word in clay. */
   .nv-seg {
     --n: 2;
     --at: 0;
     position: relative;
     display: flex;
-    padding: 4px;
-    border-radius: var(--r-track);
-    background: var(--track);
-    box-shadow: inset 0 0 0 0.8px rgb(var(--ice-rgb) / 0.05);
+    height: 44px;
+    border: 1px solid var(--edge);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
   }
   .nv-seg-pill {
     position: absolute;
-    top: 4px;
-    bottom: 4px;
-    left: 4px;
-    width: calc((100% - 8px) / var(--n));
-    border-radius: 11.6px;
+    top: -1px;
+    bottom: -1px;
+    left: -1px;
+    width: calc((100% + 2px) / var(--n));
+    border: 1px solid var(--soft);
+    background: rgb(255 255 255 / 0.06);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
     transform: translateX(calc(var(--at) * 100%));
-    transition: transform 240ms var(--ease-decel);
-    background: linear-gradient(180deg, var(--pill-top), var(--pill-bottom));
-    box-shadow: 0 1.5px 4px rgb(0 0 0 / 0.4);
+    transition: transform var(--slide) var(--ease);
   }
-  .nv-seg-pill::after {
-    content: "";
+  .nv-seg-pill .glint {
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(180deg, rgb(var(--ice-rgb) / 0.2), rgb(var(--ice-rgb) / 0.05) 20%, transparent 50%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    top: 0;
+    bottom: 0;
+    left: -45%;
+    width: 45%;
+    opacity: 0;
+    background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.32), rgb(255 255 255 / 0));
   }
   .nv-seg button {
-    position: relative;
-    z-index: 1;
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
-    min-height: 38px;
     padding: 0 6px;
     border: 0;
-    background: none;
-    color: var(--off);
+    background: var(--cell-1);
+    color: var(--label);
     cursor: pointer;
-    font: 700 9.6px/1 var(--font-sans);
-    letter-spacing: 0.14em;
+    font: 500 11px/1.15 var(--font-sans);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     white-space: nowrap;
-    transition: color 240ms var(--ease-decel);
+    transition: color 480ms ease;
+  }
+  .nv-seg button:nth-of-type(2) {
+    background: var(--cell-2);
+  }
+  .nv-seg[data-n="3"] button:nth-of-type(1) {
+    background: var(--cell-3a);
+  }
+  .nv-seg[data-n="3"] button:nth-of-type(2) {
+    background: var(--cell-3b);
+  }
+  .nv-seg[data-n="3"] button:nth-of-type(3) {
+    background: var(--cell-3c);
   }
   .nv-seg button[aria-pressed="true"] {
-    color: var(--on);
+    color: var(--accent);
+    font-weight: 700;
   }
   .nv-seg button .lucide {
     width: 16px;
     height: 16px;
   }
+  .nv-seg.nv-small {
+    height: 36px;
+  }
   .nv-seg.nv-small button {
-    min-height: 32px;
-    font-size: 8.8px;
+    font-size: 10.5px;
   }
 
   /* ---------------------------------------------------------------- the slider */
+  /* A thin track, clay up to the value, a square handle in ink. */
   .nv-slider {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 22px;
+    height: 24px;
     background: transparent;
     cursor: pointer;
   }
   .nv-slider::-webkit-slider-runnable-track {
-    height: 6px;
-    border-radius: 3px;
-    background: linear-gradient(90deg, var(--light-key) var(--fill, 50%), var(--track) var(--fill, 50%));
-    box-shadow: inset 0 0 0 0.8px rgb(var(--ice-rgb) / 0.08);
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent) var(--fill, 50%), var(--edge) var(--fill, 50%));
   }
   .nv-slider::-moz-range-track {
-    height: 6px;
-    border-radius: 3px;
-    background: linear-gradient(90deg, var(--light-key) var(--fill, 50%), var(--track) var(--fill, 50%));
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent) var(--fill, 50%), var(--edge) var(--fill, 50%));
   }
   .nv-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 20px;
+    width: 14px;
     height: 20px;
-    margin-top: -7px;
-    border-radius: 50%;
+    margin-top: -8.5px;
+    border-radius: 0;
     border: 0;
-    background: linear-gradient(180deg, #ffffff, var(--light-pill));
-    box-shadow: 0 2px 6px rgb(0 0 0 / 0.55);
+    background: var(--ink);
   }
   .nv-slider::-moz-range-thumb {
-    width: 20px;
+    width: 14px;
     height: 20px;
-    border-radius: 50%;
+    border-radius: 0;
     border: 0;
-    background: linear-gradient(180deg, #ffffff, var(--light-pill));
-    box-shadow: 0 2px 6px rgb(0 0 0 / 0.55);
+    background: var(--ink);
   }
 
   /* ---------------------------------------------------------------- the tab bar */
+  /* Black under a #333 line; the open tab in ink and bold; a light glides along the line to the tab you open. */
   .nv-tabbar {
+    position: relative;
     display: flex;
-    align-items: center;
+    align-items: stretch;
   }
   .nv-tabbar button {
     flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 7px;
     padding: 2px 0;
     border: 0;
     background: none;
-    color: var(--off);
+    color: var(--label);
     cursor: pointer;
-    font: 700 8.5px/1 var(--font-sans);
-    letter-spacing: 0.12em;
+    font: 500 10px/1 var(--font-sans);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    transition: color 200ms var(--ease-decel);
+    transition: color 420ms ease;
   }
   .nv-tabbar button .lucide {
-    width: 25px;
-    height: 25px;
+    width: 22px;
+    height: 22px;
   }
   .nv-tabbar button[aria-selected="true"] {
-    color: var(--on);
+    color: var(--ink);
+    font-weight: 700;
   }
-  /* The open tab's icon filled, its inner lines left as the glass behind. */
   .nv-tabbar button[aria-selected="true"] .lucide {
-    fill: currentColor;
-    fill-opacity: 0.16;
+    stroke-width: 2;
+  }
+  .nv-glide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgb(255 255 255 / 0), #ffffff 30%, var(--accent) 50%, #ffffff 70%, rgb(255 255 255 / 0));
   }
 
   .nv-page-in {
-    animation: nv-page-in 200ms var(--ease-inout) both;
+    animation: nv-page-in 420ms var(--ease) both;
+  }
+
+  /* ---------------------------------------------------------------- the driver display */
+  /* A reading's one big figure, readouts in thin grey frames round it, the clay lines drawn out under it. At start-up
+     a small bright point runs along each frame from its inner side and leaves the frame's line behind (motion.js
+     boot), the lines draw out from the middle, the readings fade in and the figure counts up, all settled 1.2 s
+     after the touch. */
+  .display {
+    position: relative;
+    height: 262px;
+    background: var(--card);
+    overflow: hidden;
+    container-type: inline-size;
+  }
+  .ro-row {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .ro-row.top {
+    top: 16px;
+  }
+  .ro-row.bottom {
+    bottom: 16px;
+  }
+  .readout {
+    box-sizing: border-box;
+    position: relative;
+    display: block;
+    width: min(136px, calc(50% - 10px));
+    padding: 8px 9px 9px;
+  }
+  .readout.r {
+    text-align: right;
+  }
+  .ro-name {
+    display: block;
+    font: 500 10px/1.2 var(--font-sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--label);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ro-val {
+    display: block;
+    margin-top: 4px;
+    font: 500 17px/1.15 var(--font-sans);
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .display-lbl {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 92px;
+    text-align: center;
+    font: 700 11px/1 var(--font-sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--label);
+  }
+  .display-total {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 112px;
+    text-align: center;
+    font: 700 44px/1 var(--font-sans);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+    font-size: min(44px, calc((100cqw - 24px) / (var(--len, 10) * 0.6)));
+  }
+  .display-unit {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    top: 166px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 700 12px/1 var(--font-sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+  .display-unit .line {
+    flex: 1;
+    height: 1px;
+    background: var(--accent);
+  }
+  .display-unit .line.a {
+    transform-origin: 100% 50%;
+  }
+  .display-unit .line.b {
+    transform-origin: 0 50%;
+  }
+  /* A frame in its own thin grey line: each edge a 7 px band with the line down its middle, in which the start-up's
+     bright head runs; at rest the bands are whole and the heads hidden. */
+  .fe {
+    position: absolute;
+    pointer-events: none;
+  }
+  .fe.h {
+    left: 0;
+    right: 0;
+    height: 7px;
+    background: linear-gradient(to bottom, transparent 3px, var(--edge) 3px, var(--edge) 4px, transparent 4px);
+  }
+  .fe.h.t {
+    top: -3px;
+  }
+  .fe.h.b {
+    bottom: -3px;
+  }
+  .fe.v {
+    width: 7px;
+    background: linear-gradient(to right, transparent 3px, var(--edge) 3px, var(--edge) 4px, transparent 4px);
+  }
+  .fe.v.l {
+    left: -3px;
+  }
+  .fe.v.r {
+    right: -3px;
+  }
+  .fe.v.up {
+    top: 0;
+    height: calc(50% + 1px);
+  }
+  .fe.v.dn {
+    top: 50%;
+    height: 50%;
+  }
+  .fh {
+    position: absolute;
+    opacity: 0;
+    filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.8));
+  }
+  .fe.h .fh {
+    top: 3px;
+    width: 20px;
+    height: 1px;
+  }
+  .fe.v .fh {
+    left: 3px;
+    width: 1px;
+    height: 12px;
   }
 }
 
 @keyframes nv-page-in {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
 
-/* Older parts of the app still say .glass and .lit: the same glass and light. */
+/* Older parts of the app still say .glass and .lit: a card, and the lit frame. */
 .glass {
-  background: linear-gradient(90deg, rgb(var(--glass-rgb) / 0.96), color-mix(in srgb, var(--glass) 91%, var(--light-deep))) !important;
-  border: 1px solid rgb(var(--ice-rgb) / 0.13) !important;
+  background: var(--card) !important;
+  border: 1px solid var(--div) !important;
 }
 .lit {
-  background: var(--light-lit-fill) !important;
-  border: 1px solid rgb(var(--light-lit-rim-rgb) / 0.8) !important;
-  color: var(--light-on-lit) !important;
+  background: rgb(255 255 255 / 0.06) !important;
+  border: 1px solid var(--soft) !important;
+  color: var(--accent) !important;
 }
 .lit svg {
-  color: var(--light-on-lit) !important;
+  color: var(--accent) !important;
 }
 
 /* ---- The room: black, nothing moving behind the map. ---- */
@@ -648,15 +786,15 @@ a:focus-visible,
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background: var(--room);
+  background: var(--bg);
 }
 
-/* Localities: fine dashed lines in the light's own line colour, no glow. */
+/* Localities: fine dashed grey lines, no glow. */
 .sab-locality {
   filter: none;
 }
 
-/* ---- Leaflet, in glass ---- */
+/* ---- Leaflet, in Nova ---- */
 .leaflet-container {
   background-color: #000 !important;
   font-family: inherit !important;
@@ -666,76 +804,78 @@ a:focus-visible,
 
 .leaflet-popup-content-wrapper {
   padding: 0 !important;
-  border-radius: 16px !important;
+  border-radius: 0 !important;
   overflow: hidden !important;
-  background: linear-gradient(90deg, rgb(var(--glass-rgb) / 0.97), color-mix(in srgb, var(--glass) 91%, var(--light-deep))) !important;
-  color: var(--text) !important;
-  box-shadow: 0 18px 40px rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(var(--ice-rgb) / 0.14) !important;
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  box-shadow: inset 0 0 0 1px var(--edge), 0 10px 30px rgb(0 0 0 / 0.7) !important;
 }
 .leaflet-popup-content {
   margin: 0 !important;
   line-height: inherit !important;
 }
 .leaflet-popup-tip {
-  background-color: var(--glass) !important;
+  background-color: var(--card) !important;
   box-shadow: none !important;
 }
 .leaflet-container a.leaflet-popup-close-button {
-  color: var(--off) !important;
+  color: var(--label) !important;
   padding: 6px 8px 0 0 !important;
 }
 .leaflet-container a.leaflet-popup-close-button:hover {
-  color: var(--on) !important;
+  color: var(--ink) !important;
 }
 
-/* Zoom buttons as dark glass. */
+/* Zoom buttons: square black cells in a #333 frame. */
 .leaflet-bar {
-  border: 0 !important;
-  border-radius: 12px !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 0 !important;
   overflow: hidden !important;
-  box-shadow: 0 8px 20px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(var(--ice-rgb) / 0.12) !important;
+  box-shadow: none !important;
 }
 .leaflet-bar a {
-  background-color: var(--light-dark-fill) !important;
-  color: var(--text-soft) !important;
-  border-bottom: 0.7px solid rgb(var(--ice-rgb) / 0.08) !important;
-  transition: background-color 0.15s ease, color 0.15s ease !important;
+  border-radius: 0 !important;
+  background-color: var(--bg) !important;
+  color: var(--ink) !important;
+  border-bottom: 1px solid var(--div) !important;
+  transition: background-color 0.15s ease !important;
 }
-.leaflet-bar a:hover {
-  color: var(--on) !important;
+.leaflet-bar a:hover,
+.leaflet-bar a:active {
+  background-color: var(--press) !important;
 }
 .leaflet-bar a.leaflet-disabled {
-  background-color: #0e121b !important;
-  color: #4a5566 !important;
+  background-color: var(--bg) !important;
+  color: var(--ring) !important;
 }
 
-/* Esri's dark tiles, cooled and darkened into the room so the stations and the light read over them. */
+/* Esri's dark tiles, turned to greys and darkened into the room so the stations read over them. */
 .dark-tiles,
 .dark-tiles .leaflet-tile,
 img.dark-tiles,
 .leaflet-tile-pane img.dark-tiles {
-  filter: brightness(0.62) contrast(1.1) saturate(0.35) !important;
+  filter: grayscale(1) brightness(0.62) contrast(1.12) !important;
 }
 .labels-tiles,
 .labels-tiles .leaflet-tile,
 img.labels-tiles {
-  filter: contrast(1.1) brightness(1) !important;
+  filter: grayscale(1) contrast(1.1) !important;
 }
 .map-tiles-light-minimal .leaflet-tile,
 .leaflet-tile-pane.map-tiles-light-minimal img,
 img.map-tiles-light-minimal {
-  filter: contrast(1.05) saturate(0.85) brightness(1.02) !important;
+  filter: grayscale(1) contrast(1.05) brightness(1.02) !important;
 }
 
 .leaflet-control-attribution {
-  background-color: rgb(0 0 0 / 0.55) !important;
-  color: var(--dim) !important;
-  border-top-left-radius: 8px !important;
+  background-color: rgb(0 0 0 / 0.6) !important;
+  color: var(--tick) !important;
+  border-radius: 0 !important;
   padding: 2px 8px !important;
   font-size: 9px !important;
 }
 .leaflet-control-attribution a {
-  color: var(--muted) !important;
+  color: var(--label) !important;
 }
 
 /* The localities' names, written on the map. */
@@ -751,11 +891,11 @@ img.map-tiles-light-minimal {
   display: none !important;
 }
 .sab-locality-tooltip {
-  background: rgb(var(--glass-rgb) / 0.92) !important;
-  color: var(--text) !important;
-  border: 0 !important;
-  border-radius: 10px !important;
-  box-shadow: 0 8px 20px rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(var(--ice-rgb) / 0.12) !important;
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   font-weight: 500 !important;
   padding: 3px 8px !important;
 }
@@ -772,14 +912,14 @@ img.map-tiles-light-minimal {
   border-color: transparent !important;
 }
 
-/* A station's value beside its symbol, on a little piece of glass. */
+/* A station's value beside its symbol: a readout, square in a thin grey frame. */
 .sab-value-chip {
   display: inline-block;
-  padding: 3px 7px 2px;
-  border-radius: 8px;
-  background: rgb(var(--glass-rgb) / 0.9);
-  box-shadow: inset 0 0 0 0.8px rgb(var(--ice-rgb) / 0.16), 0 4px 10px rgb(0 0 0 / 0.5);
-  color: var(--text);
+  padding: 3px 6px 2px;
+  border-radius: 0;
+  background: rgb(0 0 0 / 0.86);
+  box-shadow: inset 0 0 0 1px var(--ring);
+  color: var(--ink);
   font: 500 11px/1.1 var(--font-sans);
   white-space: nowrap;
 }
@@ -787,24 +927,24 @@ img.map-tiles-light-minimal {
 /* The hover card over a station. */
 .sab-tip {
   padding: 8px 11px;
-  border-radius: 12px;
-  background: rgb(var(--glass-rgb) / 0.96);
-  box-shadow: inset 0 0 0 1px rgb(var(--ice-rgb) / 0.14), 0 10px 24px rgb(0 0 0 / 0.7);
-  font: 500 11px/1.35 var(--font-sans);
-  color: var(--muted);
+  border-radius: 0;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--edge), 0 10px 24px rgb(0 0 0 / 0.7);
+  font: 400 11px/1.35 var(--font-sans);
+  color: var(--label);
 }
 .sab-tip b {
   display: block;
   font-weight: 500;
   font-size: 12.5px;
-  color: var(--text);
+  color: var(--ink);
 }
 .sab-tip .v {
   margin-top: 3px;
-  color: var(--on);
+  color: var(--ink);
 }
 
-/* You, on the map: a hot white core in a ring of the light, breathing. */
+/* You, on the map: the light's small bright point, a clay ring round it. Still. */
 .sab-you {
   /* Leaflet already centres the 32 px icon on your coordinates (its anchor); no shift of its own. */
   position: relative;
@@ -816,22 +956,17 @@ img.map-tiles-light-minimal {
 .sab-you::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 4px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(var(--light-key-rgb) / 0.45), rgb(var(--light-key-rgb) / 0));
-  animation: sabBreathe 2.4s var(--ease-inout) infinite;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0));
 }
 .sab-you span {
   position: relative;
-  width: 14px;
-  height: 14px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--light-hot);
-  box-shadow: 0 0 0 3px var(--light-key), 0 2px 8px rgb(0 0 0 / 0.6);
-}
-@keyframes sabBreathe {
-  0%, 100% { transform: scale(0.7); opacity: 0.9; }
-  50% { transform: scale(1.15); opacity: 0.45; }
+  background: #fff;
+  box-shadow: 0 0 0 3px #000, 0 0 0 4.5px var(--accent);
 }
 
 /* Eliminate the focus box when tapping the map. */
@@ -846,11 +981,11 @@ div[tabindex]:focus-visible {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.97); }
-  to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
 .animate-fade-in {
-  animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
 /* The radar, smoothed. */
@@ -880,9 +1015,5 @@ div[tabindex]:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .nv-seg-pill, .nv-seg button, .nv-tabbar button { transition: none; }
-  .nv-page-in, .sab-you::before, .animate-blink { animation: none; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .nv-card { --o: 1; }
-  .nv-bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: #14171e; }
+  .nv-page-in, .animate-blink, .animate-fade-in { animation: none; }
 }
