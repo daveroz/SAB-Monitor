@@ -22,7 +22,6 @@ import {
   Radio,
 } from 'lucide-react';
 import { Segmented } from '../nova/Segmented';
-import { faces } from '../nova/Face';
 import { Station, SensorTypeId } from '../types/sab';
 import { ensureNotificationPermission } from '../services/notifications';
 import { fetchRadarFrames, BUNDLED_RADAR_URL, type RadarFrame } from '../services/radarApi';
@@ -303,10 +302,10 @@ export const SABMap: React.FC<SABMapProps> = ({
           // Add accuracy buffer circle safely
           const circle = L.circle([latitude, longitude], {
             radius: accuracy,
-            color: '#8FCBFF',
+            color: '#C18B68',
             weight: 1,
             opacity: 0.6,
-            fillColor: '#8FCBFF',
+            fillColor: '#C18B68',
             fillOpacity: 0.08,
           }).addTo(map);
           userCircleRef.current = circle;
@@ -555,11 +554,11 @@ export const SABMap: React.FC<SABMapProps> = ({
 
       const geoLayer = L.geoJSON(localidadesGeoJson, {
         style: {
-          color: isDark ? '#ADD6F8' : '#2F7FE8',
+          color: isDark ? '#8F8F8F' : '#4D4D4D',
           weight: 1,
           className: 'sab-locality',
           opacity: isDark ? 0.42 : 0.7,
-          fillColor: isDark ? '#ADD6F8' : '#2F7FE8',
+          fillColor: isDark ? '#8F8F8F' : '#4D4D4D',
           fillOpacity: 0.015,
           dashArray: '4, 4',
         },
@@ -959,7 +958,7 @@ export const SABMap: React.FC<SABMapProps> = ({
               </div>
             </div>
 
-            <div className="mx-4 mt-4 h-[0.7px] bg-[rgb(var(--ice-rgb)/0.07)]" />
+            <div className="mx-4 mt-4 h-px bg-[var(--div)]" />
 
             <div className="flex items-center gap-3 px-4 pt-3">
               <span className="nv-dot" />
@@ -996,7 +995,7 @@ export const SABMap: React.FC<SABMapProps> = ({
               {showRadarScale ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </button>
             {showRadarScale && (
-              <div className="mx-4 mt-2.5 p-2 rounded-xl bg-black/60 shadow-[inset_0_0_0_1px_rgb(var(--ice-rgb)/0.1)] flex justify-center">
+              <div className="mx-4 mt-2.5 p-2 rounded-xl bg-black/60 shadow-[inset_0_0_0_1px_var(--edge)] flex justify-center">
                 <img
                   src="/sab-assets/barraRadar.png"
                   alt="Escala de reflectividad radar IDIGER (dBZ)"
@@ -1022,7 +1021,6 @@ export const SABMap: React.FC<SABMapProps> = ({
               } else if (isLiveMode) {
                 setIsLiveMode(false);
                 setIsPlayingRadar(true);
-                faces.flash('focused', 1400);
               } else {
                 setIsPlayingRadar(!isPlayingRadar);
               }

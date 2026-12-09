@@ -12,6 +12,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(RainAlertsPlugin.class);
+        registerPlugin(FeelPlugin.class);
         super.onCreate(savedInstanceState);
         final View content = findViewById(android.R.id.content);
         content.getRootView().setBackgroundColor(Color.BLACK);

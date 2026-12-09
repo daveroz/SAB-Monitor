@@ -3,7 +3,6 @@ import { CloudRain, RefreshCw, MapPin, Navigation, Loader2 } from 'lucide-react'
 import { SENSOR_TYPES, SensorTypeId, Station } from '../types/sab';
 import { SABStats, formatTime24, isCurrentlyRaining } from '../utils/sabLogic';
 import { rainStatusText } from '../utils/rainStatus';
-import { Face } from '../nova/Face';
 
 export interface ClosestStationInfo {
   station: Station;
@@ -26,8 +25,8 @@ interface HeaderProps {
 }
 
 /**
- * The head of the page, on frosted glass over the map, as at the top of every Worldly page: the face, the page's name
- * and a line saying what's there, the refresh button; then what matters right now, as small dark chips.
+ * The head of the page, black over the map: what it is (a kicker), the page's name and a line saying what's there,
+ * the refresh button; then what matters right now, as small framed readings.
  */
 export const Header: React.FC<HeaderProps> = ({
   currentSensorType,
@@ -45,9 +44,6 @@ export const Header: React.FC<HeaderProps> = ({
   const raining = stats.activeRainingCount > 0;
   const nearest = closestStationInfo?.station ?? null;
   const nearestRaining = nearest ? isCurrentlyRaining(nearest) : false;
-
-  // The face reads the room: wide-eyed when it's raining somewhere, at ease otherwise.
-  const expression = currentSensorType === 5 && raining ? (nearestRaining ? 'surprised' : 'focused') : 'neutral';
 
   const when = lastUpdated ? formatTime24(lastUpdated) : '';
   const line = [
@@ -86,9 +82,9 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="nv-bar nv-top relative z-30 select-none">
       <div className="flex items-center gap-3.5 px-[18px] pt-4 pb-3">
-        <Face expression={expression} />
         <div className="flex-1 min-w-0">
-          <h1 className="nv-title">{type.shortName}</h1>
+          <p className="nv-kicker">SAB · Bogotá</p>
+          <h1 className="nv-title mt-1.5">{type.shortName}</h1>
           <p className="nv-sub truncate">{line}</p>
         </div>
         <button

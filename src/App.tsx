@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState, useMemo, useCallback } from 'react';
+import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';
 import { CloudRain, Thermometer, Droplets } from 'lucide-react';
 import { Header, ClosestStationInfo } from './components/Header';
 import { Stage } from './components/Stage';
@@ -14,7 +14,7 @@ import { StationDirectoryTable } from './components/StationDirectoryTable';
 import { fetchStations, fetchLocalidadesGeoJson } from './services/sabApi';
 import { useRainAlert } from './hooks/useRainAlert';
 import { Station, SensorTypeId, SENSOR_TYPES } from './types/sab';
-import { faces } from './nova/Face';
+import { feel, Motion, touchedAt } from './nova/kit';
 import {
   calculateStationStats,
   filterStations,
@@ -31,6 +31,7 @@ const TAB_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export default function App() {
   const [currentSensorType, setCurrentSensorType] = useState<SensorTypeId>(5);
+  const glideRef = useRef<HTMLSpanElement>(null);
   const [allStations, setAllStations] = useState<Station[]>([]);
   const [localidadesGeoJson, setLocalidadesGeoJson] = useState<any>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -162,7 +163,13 @@ export default function App() {
 
   // Handlers
   const handleSelectSensorType = (typeId: SensorTypeId) => {
-    if (typeId !== currentSensorType) faces.flash('wink');
+    if (typeId !== currentSensorType) {
+      // a tick, and the light glides along the tab bar from the tab you left to the one you opened
+      feel('tap');
+      const from = SENSOR_TYPES.findIndex((t) => t.id === currentSensorType);
+      const to = SENSOR_TYPES.findIndex((t) => t.id === typeId);
+      Motion.at(touchedAt(), () => Motion.navigate(null, glideRef.current, from, to, SENSOR_TYPES.length));
+    }
     setCurrentSensorType(typeId);
     setSelectedCategory('ALL');
     setOnlyRaining(false);
@@ -254,8 +261,9 @@ export default function App() {
         )}
       </main>
 
-      {/* The tabs: one per thing the SAB measures, on frosted glass across the bottom */}
-      <nav className="nv-bar nv-bottom nv-tabbar relative z-30 h-[70px] shrink-0" role="tablist" aria-label="Variables">
+      {/* The tabs: one per thing the SAB measures, across the bottom under a grey line */}
+      <nav className="nv-bar nv-bottom nv-tabbar relative z-30 h-[72px] shrink-0" role="tablist" aria-label="Variables">
+        <span className="nv-glide" ref={glideRef} style={{ width: `${100 / SENSOR_TYPES.length}%` }} aria-hidden="true" />
         {SENSOR_TYPES.map((type) => {
           const Icon = TAB_ICONS[type.icon] ?? CloudRain;
           const on = currentSensorType === type.id;
