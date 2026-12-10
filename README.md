@@ -54,8 +54,8 @@ touch feedback, so it follows the phone's setting). With "remove animations" on,
 
 ## The temperature and humidity notification
 
-A notification that stays in the shade with the temperature and humidity at the stations nearest to you (and the
-station's name), kept current with the app closed. It's the notification of a foreground service
+A notification that stays in the shade with the temperature and humidity at the stations nearest to you (and their
+localidad), kept current with the app closed. It's the notification of a foreground service
 (`WeatherService.java`), so Android keeps the app running and lets it use the network in Doze:
 
 - It refreshes every 5 minutes: an exact alarm wakes the phone for it (`RainAlarm.java`), with the service's own timer

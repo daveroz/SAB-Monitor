@@ -581,16 +581,14 @@ a:focus-visible,
     text-transform: uppercase;
     transition: color 420ms ease;
   }
-  .nv-tabbar button .lucide {
+  .nv-tabbar button .nv-icon {
+    flex: none;
     width: 22px;
     height: 22px;
   }
   .nv-tabbar button[aria-selected="true"] {
     color: var(--ink);
     font-weight: 700;
-  }
-  .nv-tabbar button[aria-selected="true"] .lucide {
-    stroke-width: 2;
   }
   .nv-glide {
     position: absolute;
