@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';
-import { CloudRain, Thermometer, Droplets } from 'lucide-react';
+import { NovaIcon } from './components/NovaIcon';
 import { Header, ClosestStationInfo } from './components/Header';
 import { Stage } from './components/Stage';
 import { SABMap } from './components/SABMap';
@@ -22,12 +22,6 @@ import {
   getDistanceInMeters,
   formatDistance,
 } from './utils/sabLogic';
-
-const TAB_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  CloudRain,
-  Thermometer,
-  Droplets,
-};
 
 export default function App() {
   const [currentSensorType, setCurrentSensorType] = useState<SensorTypeId>(5);
@@ -265,7 +259,6 @@ export default function App() {
       <nav className="nv-bar nv-bottom nv-tabbar relative z-30 h-[72px] shrink-0" role="tablist" aria-label="Variables">
         <span className="nv-glide" ref={glideRef} style={{ width: `${100 / SENSOR_TYPES.length}%` }} aria-hidden="true" />
         {SENSOR_TYPES.map((type) => {
-          const Icon = TAB_ICONS[type.icon] ?? CloudRain;
           const on = currentSensorType === type.id;
           return (
             <button
@@ -275,7 +268,7 @@ export default function App() {
               aria-selected={on}
               onClick={() => handleSelectSensorType(type.id)}
             >
-              <Icon />
+              <NovaIcon name={type.icon} on={on} />
               <span>{type.shortName}</span>
             </button>
           );

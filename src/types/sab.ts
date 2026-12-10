@@ -1,3 +1,5 @@
+import type { NovaIconName } from '../components/NovaIcon';
+
 export interface Station {
   IDSENSOR: number;
   IDESTACION?: number | null;
@@ -42,7 +44,8 @@ export interface SensorTypeOption {
   name: string;
   shortName: string;
   unit: string;
-  icon: string;
+  /** Its tab's icon, from Nova's set (components/NovaIcon.tsx). */
+  icon: NovaIconName;
   description: string;
 }
 
@@ -52,7 +55,7 @@ export const SENSOR_TYPES: SensorTypeOption[] = [
     name: 'Lluvias',
     shortName: 'Lluvias',
     unit: 'mm',
-    icon: 'CloudRain',
+    icon: 'rain',
     description: 'Monitoreo de precipitaciones en tiempo real y acumuladas del día',
   },
   {
@@ -60,7 +63,7 @@ export const SENSOR_TYPES: SensorTypeOption[] = [
     name: 'Temperatura del Aire',
     shortName: 'Temperatura',
     unit: '°C',
-    icon: 'Thermometer',
+    icon: 'thermo',
     description: 'Temperatura ambiental en tiempo real',
   },
   {
@@ -68,7 +71,7 @@ export const SENSOR_TYPES: SensorTypeOption[] = [
     name: 'Humedad Relativa',
     shortName: 'Humedad',
     unit: '%',
-    icon: 'Droplets',
+    icon: 'drop',
     description: 'Humedad relativa del aire en la capital',
   },
 ];
