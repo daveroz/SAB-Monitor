@@ -42,14 +42,13 @@ final class WeatherStatus {
         String humText = hum != null
             ? String.format(Locale.US, "%d %%", Math.round(hum.optDouble("VALORLECTURA"))) : "-- %";
         String title = tempText + "  •  Humedad " + humText;
+        // where the readings are from: the localidad alone, not the station (its name only when it has no localidad)
         String text;
         String big = null;
-        if (temp == null || hum == null || sameStation(temp, hum)) {
-            JSONObject s = temp != null ? temp : hum;
-            text = join(" · ", name(s), prettyLocalidad(str(s, "LOCALIDAD")));
+        if (temp == null || hum == null || place(temp).equalsIgnoreCase(place(hum))) {
+            text = place(temp != null ? temp : hum);
         } else {
-            text = "Temp.: " + name(temp) + "  ·  Humedad: " + name(hum);
-            big = "Temperatura: " + nameAndPlace(temp) + "\nHumedad: " + nameAndPlace(hum);
+            text = "Temp.: " + place(temp) + "  ·  Humedad: " + place(hum);
         }
         long now = System.currentTimeMillis();
         try {
@@ -124,13 +123,6 @@ final class WeatherStatus {
         return b.build();
     }
 
-    private static boolean sameStation(JSONObject a, JSONObject b) {
-        int ia = a.optInt("IDESTACION", -1);
-        int ib = b.optInt("IDESTACION", -1);
-        if (ia != -1 && ia == ib) return true;
-        return !name(a).isEmpty() && name(a).equalsIgnoreCase(name(b));
-    }
-
     private static String name(JSONObject s) {
         return str(s, "ESTACION");
     }
@@ -139,19 +131,10 @@ final class WeatherStatus {
         return s.isNull(key) ? "" : s.optString(key, "").trim();
     }
 
-    /** "El Codito (Usaquén)" */
-    private static String nameAndPlace(JSONObject s) {
+    /** "Usaquén": the station's localidad, or its name when it has none. */
+    private static String place(JSONObject s) {
         String place = prettyLocalidad(str(s, "LOCALIDAD"));
-        String name = name(s);
-        if (place.isEmpty()) return name;
-        if (name.isEmpty()) return place;
-        return name + " (" + place + ")";
-    }
-
-    private static String join(String sep, String a, String b) {
-        if (a.isEmpty()) return b;
-        if (b.isEmpty()) return a;
-        return a + sep + b;
+        return place.isEmpty() ? name(s) : place;
     }
 
     private static final String[] LOCALIDADES = {
