@@ -35,17 +35,17 @@ Sage means "fine"; clay with a word means "needs a look" (rain now, a station ra
 IDIGER symbols keep their colours, and the base map is turned to greys. Futura 100: bold spaced capitals for what acts
 and names, sentences for what's read.
 
-A station's card opens on its reading as a driver display: the figure (today's rain, the temperature, the humidity)
-with four framed readouts round it. As it opens, a small bright point runs along each frame and leaves its line
-behind, the clay lines draw out from the middle and the figure counts up, all settled 1.2 s after your finger touched
-the station. Changing tab, a light glides along the tab bar; a switch's frame slides to your choice with a glint
+A station's card is one list: first its reading (today's rain and the latest reading, whether it's raining, and the
+category with its range; or the temperature or humidity, the station's state and the category), then the station
+itself (altitude, coordinates, technology, last report). Until 3.0.5 the reading sat above the list as a driver
+display, the figure with four framed readouts round it. Changing tab, a light glides along the tab bar; a switch's frame slides to your choice with a glint
 through it; a round button's ring lights once round. Buttons, tabs and switches give a light tick (the phone's own
 touch feedback, so it follows the phone's setting). With "remove animations" on, nothing moves.
 
 - `src/index.css`: Nova's tokens and kit (its `tokens/nova.css`, prefixed `nv-`): cards, buttons, readings, lists,
   the switch, the slider, the bars and tab bar, the driver display; Tailwind's colours and corners mapped to Nova's.
 - `src/nova/`: `motion.js` (Nova's motion, as in Nova_Visuals), `kit.ts` (the tick, the touch's time, the ring),
-  `Readout.tsx` (a display's framed readout), `Segmented.tsx` (the switch: tap or swipe).
+  `Readout.tsx` (a display's framed readout; kept with Nova's kit, unused since 3.0.5), `Segmented.tsx` (the switch: tap or swipe).
 - `assets/android-native/FeelPlugin.java`: the tick, through Android's haptic feedback.
 - `public/fonts/`: Futura 100 Text Medium and Bold.
 - The page: `Header.tsx` (kicker, name, a line, refresh; framed readings), the map with its round buttons and panels

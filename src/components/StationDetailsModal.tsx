@@ -1,5 +1,5 @@
-import React, { useLayoutEffect, useRef } from 'react';
-import { X, Clock, CloudRain, Mountain, Cpu, Thermometer, Droplets, MapPin } from 'lucide-react';
+import React from 'react';
+import { X, Clock, CloudRain, Mountain, Cpu, Thermometer, Droplets, Droplet, MapPin, Activity, Gauge } from 'lucide-react';
 import { Station, SensorTypeId } from '../types/sab';
 import {
   formatReadingDateTime,
@@ -8,8 +8,6 @@ import {
   classifyHumidity,
   isCurrentlyRaining,
 } from '../utils/sabLogic';
-import { Readout } from '../nova/Readout';
-import { Motion, touchedAt } from '../nova/kit';
 
 interface StationDetailsModalProps {
   station: Station | null;
@@ -22,17 +20,6 @@ export const StationDetailsModal: React.FC<StationDetailsModalProps> = ({
   currentSensorType = 5,
   onClose,
 }) => {
-  const display = useRef<HTMLDivElement>(null);
-  const shown = station ? `${station.IDESTACION || station.IDSENSOR}:${currentSensorType}` : '';
-  // The display starts up when a station's card opens, timed from the tap that opened it.
-  useLayoutEffect(() => {
-    const el = display.current;
-    const total = el?.querySelector<HTMLElement>('.display-total');
-    if (!el || !total || !total.dataset.n) return;
-    const places = Number(total.dataset.places || 0);
-    Motion.at(touchedAt(), () => Motion.boot(el, (n) => n.toFixed(places)));
-  }, [shown]);
-
   if (!station) return null;
 
   const { date, time } = formatReadingDateTime(station.FECHALECTURA);
@@ -57,37 +44,16 @@ export const StationDetailsModal: React.FC<StationDetailsModalProps> = ({
 
   const HeadIcon = isRain ? CloudRain : isTemp ? Thermometer : Droplets;
 
-  /** The reading as the driver display: the figure counts up, what it's read against in the four readouts. */
-  const reading = (label: string, value: number | null, places: number, unit: string, readouts: [React.ReactNode, React.ReactNode][]) => {
-    const text = value == null || !isFinite(value) ? '--' : value.toFixed(places);
-    return (
-      <div className="display" ref={display}>
-        <div className="ro-row top">
-          <Readout name={readouts[0][0]} value={readouts[0][1]} side="l" />
-          <Readout name={readouts[1][0]} value={readouts[1][1]} side="r" />
-        </div>
-        <div className="display-lbl">{label}</div>
-        <div
-          className="display-total"
-          data-n={value == null || !isFinite(value) ? undefined : value}
-          data-places={places}
-          style={{ '--len': Math.max(4, text.length) } as React.CSSProperties}
-        >
-          {text}
-        </div>
-        <div className="display-unit">
-          <span className="line a" />
-          <span className="unit">{unit}</span>
-          <span className="line b" />
-        </div>
-        <div className="ro-row bottom">
-          <Readout name={readouts[2][0]} value={readouts[2][1]} side="l" />
-          <Readout name={readouts[3][0]} value={readouts[3][1]} side="r" />
-        </div>
-      </div>
-    );
-  };
   const num = (v: unknown) => (v == null || v === '' ? null : Number(v));
+  /** A reading with its unit, or "--" when there is none. */
+  const reading = (v: number | null, places: number, unit: string) => (v == null || !isFinite(v) ? '--' : `${v.toFixed(places)} ${unit}`);
+  /** The station's state: a square dot (clay while it rains, sage otherwise) and its word. */
+  const state = (word: string, attention: boolean) => (
+    <span className="inline-flex items-center gap-2">
+      <span className={`nv-dot ${attention ? 'nv-attention' : ''}`} />
+      {word}
+    </span>
+  );
 
   const row = (Icon: React.ComponentType<{ className?: string }>, name: string, value: React.ReactNode, detail?: string) => (
     <div className="nv-row">
@@ -133,39 +99,29 @@ export const StationDetailsModal: React.FC<StationDetailsModalProps> = ({
           </button>
         </div>
 
-        {/* The reading */}
-        <div className="px-[18px] pt-5">
-          {isRain
-            ? reading('Lluvia hoy', num(station.ACUMULADODIA ?? 0), 1, 'mm', [
-                ['Ahora', `${Number(station.VALORLECTURA ?? 0).toFixed(1)} mm`],
-                ['Estado', rainingNow ? 'Lloviendo' : 'Sin lluvia'],
-                ['Categoría', rainCategory.label],
-                ['Reporte', time],
-              ])
-            : isTemp
-              ? reading('Temperatura', num(station.VALORLECTURA), 1, '°C', [
-                  ['Categoría', tempCategory.label],
-                  ['Rango', tempCategory.rangeLabel],
-                  ['Altitud', `${altitud} m`],
-                  ['Reporte', time],
-                ])
-              : reading('Humedad relativa', num(station.VALORLECTURA ?? station.HUMEDAD ?? 0), 0, '%', [
-                  ['Categoría', humCategory.label],
-                  ['Rango', humCategory.rangeLabel],
-                  ['Altitud', `${altitud} m`],
-                  ['Reporte', time],
-                ])}
-          <div className="flex items-center gap-2.5 mt-4 text-[12px] text-[var(--text-soft)]">
-            <span className={`nv-dot ${isRain && rainingNow ? 'nv-attention' : ''}`} />
-            <span>
-              {isRain && rainingNow ? 'Está lloviendo en esta estación' : 'En línea'} · {date} {time}
-            </span>
-          </div>
-        </div>
-
-        {/* The station */}
-        <p className="nv-section px-[22px] pt-7 pb-2">Estación</p>
+        {/* The station: its reading first (until 3.0.5 a driver display above this list), then the station itself */}
+        <p className="nv-section px-[22px] pt-6 pb-2">Estación</p>
         <div className="mx-[10px] bg-black shadow-[inset_0_0_0_1px_var(--div)]">
+          {isRain ? (
+            <>
+              {row(CloudRain, 'Lluvia hoy', reading(num(station.ACUMULADODIA ?? 0), 1, 'mm'), 'Acumulado del día')}
+              {row(Droplet, 'Ahora', reading(num(station.VALORLECTURA ?? 0), 1, 'mm'), 'La última lectura')}
+              {row(Activity, 'Estado', state(rainingNow ? 'Lloviendo' : 'Sin lluvia', rainingNow), 'En línea')}
+              {row(Gauge, 'Categoría', rainCategory.label, rainCategory.rangeLabel)}
+            </>
+          ) : isTemp ? (
+            <>
+              {row(Thermometer, 'Temperatura', reading(num(station.VALORLECTURA), 1, '°C'), 'La última lectura')}
+              {row(Activity, 'Estado', state('En línea', false))}
+              {row(Gauge, 'Categoría', tempCategory.label, tempCategory.rangeLabel)}
+            </>
+          ) : (
+            <>
+              {row(Droplets, 'Humedad relativa', reading(num(station.VALORLECTURA ?? station.HUMEDAD ?? 0), 0, '%'), 'La última lectura')}
+              {row(Activity, 'Estado', state('En línea', false))}
+              {row(Gauge, 'Categoría', humCategory.label, humCategory.rangeLabel)}
+            </>
+          )}
           {row(Mountain, 'Altitud', `${altitud} msnm`, 'Sabana de Bogotá')}
           {row(MapPin, 'Coordenadas', `${lat}, ${lng}`, 'WGS84')}
           {row(Cpu, 'Tecnología', <span className="block max-w-[150px] truncate">{tecnologia}</span>, `Sensor ${tipoSensor}`)}
